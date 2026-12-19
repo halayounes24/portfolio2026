@@ -564,8 +564,8 @@ a { color: inherit; }
 }
 
 /* ---------- Info (about) ----------
-   Same grid as the header: the story in the left half, the photo grid in
-   the right half starting under the PROJECTS tab. */
+   Same grid as the header: the photo grid (3 x 3) in the left half, the
+   story in the right half starting under the PROJECTS tab. */
 .about {
   display: grid;
   grid-template-columns: 1fr 1fr; /* same as .site-header */
@@ -574,7 +574,7 @@ a { color: inherit; }
   padding-top: var(--space-top);
 }
 
-.about__story { padding-right: var(--gutter); }
+.about__story { grid-column: 2; grid-row: 1; }
 .about__story p {
   margin: 1.1rem 0 0;
   max-width: 60ch;
@@ -597,8 +597,11 @@ a { color: inherit; }
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-column: 1;
+  grid-row: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.5rem;
+  padding-right: var(--gutter);
 }
 .about__photo {
   aspect-ratio: 1;
@@ -611,12 +614,11 @@ a { color: inherit; }
   object-fit: cover;
 }
 
-@media (max-width: 1024px) {
-  .about__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+/* Phones: story first, then the grid. */
 @media (max-width: 720px) {
   .about { grid-template-columns: 1fr; row-gap: var(--space-section); }
-  .about__story { padding-right: 0; }
+  .about__story { grid-column: 1; grid-row: 1; }
+  .about__grid { grid-column: 1; grid-row: 2; padding-right: 0; }
 }
 
 /* ---------- Contact ---------- */
