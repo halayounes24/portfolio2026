@@ -1,7 +1,7 @@
 # fluidity
 
 Assets for **Fluidity** (slug `fluidity` in `src/projects.ts`).
-`cover-thumb.webp` is in place (hover preview); the page shows placeholder images until a cover (hero) is added.
+`cover.webp` (hero) and `cover-thumb.webp` (hover preview) are in place.
 
 - `cover.webp` (or `.jpg`) — hero image (top of the project page)
 - `cover-thumb.webp` — small version that follows the cursor on the landing page

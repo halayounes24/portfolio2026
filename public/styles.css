@@ -495,9 +495,16 @@ a { color: inherit; }
 /* Hero image: full width at its natural shape (no cropping). */
 .project__hero {
   margin: var(--space-section) 0 0;
-  background: var(--line);
 }
+/* Landscape photos fill the width. Portrait ones (marked .is-tall by the
+   page script) are capped at the screen height and centred, shown whole. */
 .project__hero img { width: 100%; height: auto; }
+.project__hero img.is-tall {
+  width: auto;
+  max-width: 100%;
+  max-height: 88vh;
+  margin-inline: auto;
+}
 
 /* Sections: same grid as the header — text in the left half, image/video
    in the right half (starting under the PROJECTS tab). */

@@ -65,6 +65,10 @@ function renderProject(project: Project): DocumentFragment {
   heroImg.alt = project.coverAlt;
   heroImg.decoding = "async";
   heroImg.style.viewTransitionName = coverTransitionName(project.slug);
+  // Portrait photos would be taller than the screen at full width: cap them.
+  const markTall = () => heroImg.classList.toggle("is-tall", heroImg.naturalHeight > heroImg.naturalWidth);
+  if (heroImg.complete) markTall();
+  else heroImg.addEventListener("load", markTall, { once: true });
   hero.append(heroImg);
 
   frag.append(header, hero);

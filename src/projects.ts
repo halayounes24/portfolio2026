@@ -195,14 +195,15 @@ const ajman: Project = {
   coverAlt: "Cover image for Ajman University Executive Education",
 };
 
-// Fluidity — real details; images to come (assets/projects/fluidity/).
+// Fluidity — real cover (hero + hover) in assets/projects/fluidity/.
 const fluidity: Project = {
   ...placeholderProject(8, "Exhibition", "2019"),
   slug: "fluidity",
   title: "Fluidity",
   roles: ["Art Direction", "Styling"],
+  cover: "assets/projects/fluidity/cover.webp",
+  coverAlt: "Rows of tilted photo prints of draped figures, hands and pomegranates in red and grey, on a black background",
   hoverImage: "assets/projects/fluidity/cover-thumb.webp",
-  coverAlt: "Cover image for Fluidity",
 };
 
 // Office of Development Affairs — locked: content is encrypted in
@@ -215,15 +216,16 @@ const developmentAffairs: Project = {
   roles: ["Art Direction", "Graphic Design", "Training"],
 };
 
-// The Enzo Mari Chair — real details; images to come
-// (assets/projects/enzo-mari-chair/).
+// The Enzo Mari Chair — real cover (hero + hover) in
+// assets/projects/enzo-mari-chair/.
 const enzoMariChair: Project = {
   ...placeholderProject(10, "Product", "2023"),
   slug: "enzo-mari-chair",
   title: "The Enzo Mari Chair",
   roles: ["Industrial Design", "Furniture Design"],
+  cover: "assets/projects/enzo-mari-chair/cover.webp",
+  coverAlt: "Motion-blurred figure in a red top and mustard trousers sitting down on a light wooden Enzo Mari chair",
   hoverImage: "assets/projects/enzo-mari-chair/cover-thumb.webp",
-  coverAlt: "Cover image for The Enzo Mari Chair",
 };
 
 export const projects: Project[] = [
