@@ -1,6 +1,10 @@
 # city-briefings — LOCKED PROJECT
 
-**City Briefings** is a private project. Do **not** upload its images here:
+**City Briefings** is a private project. The only file here is
+`cover-thumb.webp`, the public teaser shown when hovering the project on the
+landing page — it's visible to everyone by design.
+
+Do **not** upload any other images here:
 everything in this repository is public, so anything placed here can be seen
 by anyone, passkey or not.
 

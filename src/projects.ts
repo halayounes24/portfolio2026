@@ -178,6 +178,8 @@ const cityBriefings: Project = {
   slug: "city-briefings",
   title: "City Briefings",
   roles: ["Art Direction", "Graphic Design"],
+  // Public teaser shown on hover (the project page itself stays locked).
+  hoverImage: "assets/projects/city-briefings/cover-thumb.webp",
 };
 
 
