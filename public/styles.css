@@ -600,8 +600,15 @@ a { color: inherit; }
   grid-column: 1;
   grid-row: 1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  padding-right: var(--gutter);
+  gap: 0.35rem;
+  /* Square block exactly as tall as the story beside it: the story sets the
+     row height (contain: size keeps the grid from adding to it), the grid
+     stretches to that height and its width follows (aspect-ratio 1). */
+  contain: size;
+  align-self: stretch;
+  justify-self: start;
+  aspect-ratio: 1;
+  height: 100%;
 }
 .about__photo {
   aspect-ratio: 1;
@@ -614,11 +621,28 @@ a { color: inherit; }
   object-fit: cover;
 }
 
+/* Mid-size screens: the narrow story gets tall, so the grid fills its
+   column width instead of matching the story's height. */
+@media (max-width: 1000px) {
+  .about__grid {
+    contain: none;
+    align-self: start;
+    width: 100%;
+    height: auto;
+    padding-right: var(--gutter);
+  }
+}
 /* Phones: story first, then the grid. */
 @media (max-width: 720px) {
   .about { grid-template-columns: 1fr; row-gap: var(--space-section); }
   .about__story { grid-column: 1; grid-row: 1; }
-  .about__grid { grid-column: 1; grid-row: 2; padding-right: 0; }
+  .about__grid {
+    grid-column: 1;
+    grid-row: 2;
+    contain: none;
+    width: 100%;
+    height: auto;
+  }
 }
 
 /* ---------- Contact ---------- */
