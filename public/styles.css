@@ -577,12 +577,13 @@ a { color: inherit; }
 
 /* One-off "composition" pages (e.g. Fluidity): the designed pieces stacked
    edge to edge with no gaps, at the width they were designed for. */
-/* The band behind it is always black (also in light mode), edge to edge. */
+/* The opening piece sits on the page background; the band behind the rest
+   is always black (also in light mode), edge to edge, starting right under it. */
+.composition--lead { margin-top: var(--space-section); }
 .composition-band {
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  margin-top: var(--space-section);
-  padding: var(--space-section) var(--gutter);
+  padding: 0 var(--gutter) var(--space-section);
   background: #121212;
 }
 .composition {

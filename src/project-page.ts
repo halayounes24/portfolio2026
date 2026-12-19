@@ -83,13 +83,17 @@ function renderHeader(project: Project): HTMLElement {
  *  edge, exactly as designed. */
 function renderComposition(project: Project): DocumentFragment {
   const frag = document.createDocumentFragment();
-  // Always on black, edge to edge, whatever the colour theme.
+  const [opening, ...rest] = project.composition!;
+  // The opening piece sits on the page background…
+  const lead = el("div", "composition composition--lead");
+  lead.append(renderAsset(opening));
+  // …and everything under it is on black, edge to edge, whatever the theme.
   const band = el("div", "composition-band");
   band.dataset.alwaysDark = ""; // the cursor circle uses its dark-mode colour here
   const comp = el("div", "composition");
-  comp.append(...project.composition!.map(renderAsset));
+  comp.append(...rest.map(renderAsset));
   band.append(comp);
-  frag.append(renderHeader(project), band, renderNext(project));
+  frag.append(renderHeader(project), lead, band, renderNext(project));
   return frag;
 }
 
