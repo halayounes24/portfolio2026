@@ -222,6 +222,7 @@ const enzoMariChair: Project = {
   slug: "enzo-mari-chair",
   title: "The Enzo Mari Chair",
   roles: ["Industrial Design", "Furniture Design"],
+  hoverImage: "assets/projects/enzo-mari-chair/cover-thumb.webp",
   coverAlt: "Cover image for The Enzo Mari Chair",
 };
 
