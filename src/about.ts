@@ -69,7 +69,8 @@ const real: Photo[] = [
   },
   {
     src: "assets/info/09.webp",
-    alt: "An abstract blur of warm ochre, rust and brown light",
+    alt: "A gallery installation of plush toys bundled into rainbow-coloured clusters, suspended from the ceiling",
+    focus: "50% 60%",
   },
 ];
 
