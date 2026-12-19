@@ -1,5 +1,6 @@
 /**
- * Photo grid on the Info page: pictures of you and your personal work.
+ * Photos on the Info page: one large photo (`featured`) followed by a
+ * 3 x 3 grid (`photos`) of you and your personal work.
  *
  * To add a photo:
  *   1. upload it to public/assets/info/ (e.g. 01.jpg, 02.jpg …)
@@ -17,6 +18,9 @@ const placeholder = (n: number): Photo => ({
   src: "assets/placeholders/asset-square.svg",
   alt: `Placeholder photo ${n}`,
 });
+
+// The large photo, shown before the grid at the same height.
+export const featured: Photo = { src: "assets/placeholders/asset-square.svg", alt: "Placeholder large photo" };
 
 // Placeholders — replace with your own photos (9 fills the 3 x 3 grid).
 export const photos: Photo[] = Array.from({ length: 9 }, (_, i) => placeholder(i + 1));

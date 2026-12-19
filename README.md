@@ -6,7 +6,7 @@ One-page static site: HTML + CSS + TypeScript (compiled with `tsc`, no bundler).
 ## Structure
 - `public/` — static files copied as-is into `dist/`
   - `index.html` — landing page / Projects tab: intro + list of projects
-  - `info.html` — Info tab: a 3 x 3 photo grid (left) and your story (right)
+  - `info.html` — Info tab: a large photo + 3 x 3 photo grid (left) and your story (right)
   - `contact.html` — Contact tab: email and links
   - `project.html` — project page template (`project.html?p=<slug>`)
   - The site header (name + tabs) is plain HTML repeated in each page; mark the

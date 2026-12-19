@@ -1,18 +1,21 @@
 import { el } from "./dom.js";
-import { photos } from "./about.js";
+import { featured, photos, type Photo } from "./about.js";
 
-const grid = document.querySelector<HTMLElement>("#about-grid");
-if (grid) {
-  grid.replaceChildren(
-    ...photos.map((photo) => {
-      const item = el("li", "about__photo");
-      const img = el("img");
-      img.src = photo.src;
-      img.alt = photo.alt;
-      img.loading = "lazy";
-      img.decoding = "async";
-      item.append(img);
-      return item;
-    }),
-  );
+function image(photo: Photo): HTMLImageElement {
+  const img = el("img");
+  img.src = photo.src;
+  img.alt = photo.alt;
+  img.loading = "lazy";
+  img.decoding = "async";
+  return img;
 }
+
+document.querySelector<HTMLElement>("#about-feature")?.replaceChildren(image(featured));
+
+document.querySelector<HTMLElement>("#about-grid")?.replaceChildren(
+  ...photos.map((photo) => {
+    const item = el("li", "about__photo");
+    item.append(image(photo));
+    return item;
+  }),
+);
