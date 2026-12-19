@@ -1,0 +1,22 @@
+/**
+ * Photo grid on the Info page: pictures of you and your personal work.
+ *
+ * To add a photo:
+ *   1. upload it to public/assets/info/ (e.g. 01.jpg, 02.jpg …)
+ *   2. add a line below: { src: "assets/info/01.jpg", alt: "What's in the photo" }
+ * Photos are shown as squares (cropped to the centre), in this order,
+ * five per row on wide screens.
+ */
+export interface Photo {
+  src: string;
+  /** Describe the photo for screen readers, e.g. "Me in Florence, red dress". */
+  alt: string;
+}
+
+const placeholder = (n: number): Photo => ({
+  src: "assets/placeholders/asset-square.svg",
+  alt: `Placeholder photo ${n}`,
+});
+
+// Placeholders — replace with your own photos (15 fills three rows of five).
+export const photos: Photo[] = Array.from({ length: 15 }, (_, i) => placeholder(i + 1));

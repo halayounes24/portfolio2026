@@ -6,7 +6,7 @@ One-page static site: HTML + CSS + TypeScript (compiled with `tsc`, no bundler).
 ## Structure
 - `public/` — static files copied as-is into `dist/`
   - `index.html` — landing page / Projects tab: intro + list of projects
-  - `info.html` — Info tab: bio, experience, capabilities
+  - `info.html` — Info tab: your story (left) and a photo grid (right)
   - `contact.html` — Contact tab: email and links
   - `project.html` — project page template (`project.html?p=<slug>`)
   - The site header (name + tabs) is plain HTML repeated in each page; mark the
@@ -17,6 +17,8 @@ One-page static site: HTML + CSS + TypeScript (compiled with `tsc`, no bundler).
   - `projects.ts` — **all project content** (title, type, year, roles, one-liner, description, hero, gallery, credits)
   - `project-list.ts` — renders the landing-page project list
   - `project-page.ts` — renders a project page from the `?p=` slug
+  - `about.ts` — the Info page photo grid (add your photos here)
+  - `about-page.ts` — renders that grid
   - `theme.ts` — colour themes and the header switcher (circles)
   - `hover-preview.ts` — the small photo (a copy of the cover) that glides after the cursor over a project row (set `hoverImage` in `projects.ts`)
   - `cursor.ts` — the green-yellow circle that follows the mouse (colour per theme: `--cursor` in `styles.css`)

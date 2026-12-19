@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="theme.js"></script>
     <script type="module" src="cursor.js"></script>
+    <script type="module" src="about-page.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -30,54 +31,41 @@
       </div>
     </header>
 
-    <main class="page">
-      <header class="page__header">
-        <h1 class="page__title">Info</h1>
-      </header>
+    <main class="page about">
+      <!-- Left half: the story. Right half: photo grid (filled from src/about.ts). -->
+      <article class="about__story">
+        <h1 class="about__opener">
+          The idea for Tabliyè was born in Italy, a long way from the low, round table it was
+          named after…
+        </h1>
 
-      <div class="info">
-        <figure class="info__portrait">
-          <img src="assets/placeholders/asset-tall.svg" alt="Placeholder portrait" />
-        </figure>
+        <p>
+          I was designing in a Western setting while thinking about an Arab ritual: the meal on the
+          floor, the table that appears when people gather and disappears when they leave. The
+          question that stayed with me wasn't how to make a better table. It was how to keep a
+          habit alive once the room around it has changed.
+        </p>
 
-        <div class="info__body">
-          <p class="page__lead">
-            Placeholder bio. A short paragraph about who you are, what you do, and how you like to work.
-          </p>
-          <p>
-            A second paragraph with more background: where you've worked, what you studied, what you're
-            curious about outside of work.
-          </p>
+        <p>
+          That question turned out to be the thread through everything since. A campaign for one of
+          the busiest airports in the world. A tea that has to feel like a pause in the day. A booth
+          with seconds to stop a passing crowd. A university finding a new voice. Different briefs,
+          the same work underneath: understanding what people already feel, then designing the
+          world that lets them feel it again.
+        </p>
 
-          <section class="info__section">
-            <h2>Experience</h2>
-            <dl class="info__list">
-              <div><dt>2024 — Now</dt><dd>Role, Company</dd></div>
-              <div><dt>2022 — 2024</dt><dd>Role, Company</dd></div>
-              <div><dt>2020 — 2022</dt><dd>Role, Company</dd></div>
-            </dl>
-          </section>
+        <p>
+          <em>So who am I?</em> A multidisciplinary art director, moving between brand strategy and
+          everything it finally becomes — identities, campaigns, packaging, products, presentations,
+          exhibitions and events. I like to stay close to the making: the styling, the type, the
+          light on the set, the paper in your hand. To me they aren't separate jobs, just one idea
+          carried all the way through.
+        </p>
+      </article>
 
-          <section class="info__section">
-            <h2>Capabilities</h2>
-            <ul class="tags">
-              <li>Skill one</li>
-              <li>Skill two</li>
-              <li>Skill three</li>
-              <li>Skill four</li>
-              <li>Skill five</li>
-            </ul>
-          </section>
-
-          <section class="info__section">
-            <h2>Recognition</h2>
-            <dl class="info__list">
-              <div><dt>2025</dt><dd>Award or feature</dd></div>
-              <div><dt>2024</dt><dd>Talk, exhibition or publication</dd></div>
-            </dl>
-          </section>
-        </div>
-      </div>
+      <ul id="about-grid" class="about__grid" aria-label="Photos of me and my personal work">
+        <!-- Rendered from src/about.ts -->
+      </ul>
     </main>
 
     <footer class="footer">
