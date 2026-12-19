@@ -547,6 +547,31 @@ a { color: inherit; }
   color: var(--muted);
 }
 
+/* One-off "composition" pages (e.g. Fluidity): the designed pieces stacked
+   edge to edge with no gaps, at the width they were designed for. */
+.composition {
+  max-width: 1400px;
+  margin: var(--space-section) auto 0;
+}
+.composition .asset { margin: 0; }
+.composition .asset img,
+.composition .asset video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: none;
+}
+
+/* Hidden on screen, still read by screen readers (e.g. a one-off page's title). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Locked projects: passkey form in the right half of the header. */
 .lock { display: grid; gap: 0.35rem; max-width: 34rem; }
 .lock .project__label { text-transform: uppercase; }

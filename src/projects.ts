@@ -5,6 +5,9 @@ export interface Asset {
   caption?: string;
   /** For videos: a still image shown while the video loads. */
   poster?: string;
+  /** Natural size in pixels (optional): reserves space before it loads. */
+  width?: number;
+  height?: number;
 }
 
 /** A block of text (left half) with an image or video beside it (right half). */
@@ -38,6 +41,10 @@ export interface Project {
   sections?: Section[];
   /** Extra images shown below the sections, full width, in order (optional). */
   gallery?: Asset[];
+  /** One-off layout: show these pieces stacked edge to edge with no gaps,
+   *  exactly as designed (e.g. a Behance layout), instead of the standard
+   *  header / hero / sections. */
+  composition?: Asset[];
   /** Private project: listed on the landing page, but its page asks for a
    *  passkey. Its real content lives only in encrypted form (public/locked/). */
   locked?: boolean;
@@ -195,8 +202,8 @@ const ajman: Project = {
   coverAlt: "Cover image for Ajman University Executive Education",
 };
 
-// Fluidity — write-up and media from the Behance project
-// (behance.net/gallery/82535369/Fluidity), in assets/projects/fluidity/.
+// Fluidity — a one-off page: the Behance project (behance.net/gallery/82535369/Fluidity)
+// reproduced as designed, from its full-size pieces in assets/projects/fluidity/.
 const F = "assets/projects/fluidity/";
 const fluidity: Project = {
   ...placeholderProject(8, "Exhibition", "2019"),
@@ -211,51 +218,39 @@ const fluidity: Project = {
   cover: `${F}cover.webp`,
   coverAlt: "Rows of tilted photo prints of draped figures, hands and pomegranates in red and grey, on a black background",
   hoverImage: `${F}cover-thumb.webp`,
-  sections: [
-    {
-      heading: "Be like water",
-      body: [
-        "“Be like water making its way through cracks. Do not be assertive, but adjust to the object, and you shall find a way around or through it. If nothing within you stays rigid, outward things will disclose themselves.”",
-        "“Empty your mind, be formless. Shapeless, like water. If you put water into a cup, it becomes the cup. You put water into a bottle and it becomes the bottle. You put it in a teapot, it becomes the teapot. Now, water can flow or it can crash. Be water, my friend.” — Bruce Lee",
-      ].join("\n\n"),
-      asset: {
-        src: `${F}water.mp4`,
-        poster: `${F}water-poster.webp`,
-        alt: "Animation: hands reaching out from white fabric, alternating with a red \"fluid\" title card",
-      },
-    },
-    {
-      heading: "Dynamics",
-      body: [
-        "The art of existence with no distinctive form, in a fluid form, that keeps the object from yielding to exterior pressures, has the capacity to change perceptions.",
-        "It's like what you put in a distinctive rigid form, usually abides to its shape, as if what you put in, is not the exact thing you get out before conforming to the pressures that constitute its shape, therefore its functionality, emotion and purpose.",
-        "But when you put the object in an ever so fluid form, without exposing it to the pressure of change, it comes out in any form it desires. It comes out exactly as it is. Beautiful. Raw. Real.",
-      ].join("\n\n"),
-      asset: {
-        src: `${F}dynamics.mp4`,
-        poster: `${F}dynamics-poster.webp`,
-        alt: "Black satin billowing against a teal sky, two hands reaching up from below",
-      },
-    },
-    {
-      heading: "Pomegranate for prosperity",
-      body: "Prosperity is from within.",
-      asset: {
-        src: `${F}pomegranate.webp`,
-        alt: "Poster: a hand in a red sleeve holding an open pomegranate, with the definition of fluidity",
-      },
-    },
-  ],
-  gallery: [
-    { src: `${F}opening.mp4`, poster: `${F}opening-poster.webp`, alt: "Red fabric flying against a teal sky" },
-    { src: `${F}triptych-1.webp`, alt: "Three portraits: a figure draped in white, a hand reaching from white fabric, hands raised over a red-draped head" },
-    { src: `${F}triptych-2.webp`, alt: "Three portraits: a red-hooded figure, bare feet tangled in black fabric, a figure in black satin" },
-    { src: `${F}diptych-1.webp`, alt: "A pointed foot wrapped in black fabric, and folds of red fabric" },
-    { src: `${F}diptych-2.webp`, alt: "Hands against a red-draped face, and a hand holding white fabric" },
-    { src: `${F}posters.webp`, alt: "Two posters: a pomegranate held upside down, and hands holding an open pomegranate" },
-  ],
-  credits: [
-    { role: "In collaboration with", name: "Jude Al-Safadi" },
+  credits: [{ role: "In collaboration with", name: "Jude Al-Safadi" }],
+  // Shown as a one-off: the Behance layout as is, piece by piece, no gaps.
+  composition: [
+    { src: `${F}opening.mp4`, poster: `${F}opening-poster.webp`, width: 1400, height: 590, alt: "Animation: red fabric flying against a teal sky" },
+    { src: `${F}comp-01.webp`, width: 2400, height: 704, alt: "fluidity /fluːˈɪdɪti/ noun — the ability of a substance to flow easily." },
+    { src: `${F}comp-02.webp`, width: 2400, height: 1010, alt: "“Be like water making its way through cracks. Do not be assertive, but adjust to the object, and you shall find a way around or through it. If nothing within you stays rigid, outward things will disclose themselves.” Beside it, a figure draped in white fabric." },
+    { src: `${F}comp-03.webp`, width: 2400, height: 898, alt: "Beautiful. Raw. Real." },
+    { src: `${F}comp-04.webp`, width: 2400, height: 876, alt: "“Empty your mind, be formless. Shapeless, like water. If you put water into a cup, it becomes the cup. You put water into a bottle and it becomes the bottle. You put it in a teapot, it becomes the teapot. Now, water can flow or it can crash. Be water, my friend.”" },
+    { src: `${F}comp-05.webp`, width: 2400, height: 564, alt: "A figure draped in black satin" },
+    { src: `${F}comp-06.webp`, width: 2400, height: 1231, alt: "A figure in black satin, and hands reaching from white fabric" },
+    { src: `${F}comp-07.webp`, width: 2400, height: 369, alt: "The fluid" },
+    { src: `${F}water.mp4`, poster: `${F}water-poster.webp`, width: 646, height: 646, alt: "Animation: hands reaching out from white fabric, alternating with a red “fluid” title card" },
+    { src: `${F}comp-09.webp`, width: 1293, height: 1109, alt: "Dynamics. The art of existence with no distinctive form, in a fluid form, that keeps the object from yielding to exterior pressures, has the capacity to change perceptions. It's like what you put in a distinctive rigid form, usually abides to its shape, as if what you put in, is not the exact thing you get out before conforming to the pressures that constitute its shape, therefore its functionality, emotion and purpose. But when you put the object in an ever so fluid form, without exposing it to the pressure of change, it comes out in any form it desires." },
+    { src: `${F}comp-10.webp`, width: 2400, height: 435, alt: "It comes out exactly as it is. Beautiful. Raw. Real." },
+    { src: `${F}comp-11.webp`, width: 2400, height: 1271, alt: "Three portraits: a figure draped in white, a hand reaching from white fabric, hands raised over a red-draped head" },
+    { src: `${F}comp-12.webp`, width: 2400, height: 1268, alt: "Three portraits: a red-hooded figure, bare feet tangled in black fabric, a figure in black satin" },
+    { src: `${F}comp-13.webp`, width: 2400, height: 943, alt: "A figure veiled in grey satin" },
+    { src: `${F}comp-14.webp`, width: 2400, height: 799, alt: "Beautiful. Raw. Real. — over the veiled figure" },
+    { src: `${F}comp-15.webp`, width: 2400, height: 567, alt: "" },
+    { src: `${F}comp-16.webp`, width: 2400, height: 419, alt: "" },
+    { src: `${F}comp-17.webp`, width: 765, height: 1548, alt: "Beautiful. Raw. Real." },
+    { src: `${F}dynamics.mp4`, poster: `${F}dynamics-poster.webp`, width: 952, height: 902, alt: "Animation: black satin billowing against a teal sky, two hands reaching up" },
+    { src: `${F}comp-19.webp`, width: 2400, height: 247, alt: "" },
+    { src: `${F}comp-20.webp`, width: 2400, height: 1265, alt: "A pointed foot wrapped in black fabric, and folds of red fabric" },
+    { src: `${F}comp-21.webp`, width: 2400, height: 1267, alt: "Hands against a red-draped face, and a hand holding white fabric" },
+    { src: `${F}comp-22.webp`, width: 2400, height: 283, alt: "" },
+    { src: `${F}comp-23.webp`, width: 2400, height: 1121, alt: "Rows of tilted photo prints of draped figures, hands and pomegranates" },
+    { src: `${F}comp-24.webp`, width: 2400, height: 276, alt: "" },
+    { src: `${F}comp-25.webp`, width: 2400, height: 2041, alt: "Poster: pomegranate for prosperity. A hand in a red sleeve holding an open pomegranate. Prosperity is from within." },
+    { src: `${F}comp-26.webp`, width: 2400, height: 170, alt: "" },
+    { src: `${F}comp-27.webp`, width: 2400, height: 907, alt: "Two posters: a pomegranate held upside down, and hands holding an open pomegranate" },
+    { src: `${F}comp-28.webp`, width: 2400, height: 199, alt: "" },
+    { src: `${F}comp-29.webp`, width: 2400, height: 549, alt: "fluidity is a personal project that presses the importance of being true to yourself and who you really are in a world full of continuous pressure to conform into everything you are not. Feedback is welcome, appreciations are appreciated." },
   ],
 };
 

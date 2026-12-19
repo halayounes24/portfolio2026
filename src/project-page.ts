@@ -4,6 +4,12 @@ import { rememberedPasskey, unlock, WrongPasskey } from "./lock.js";
 
 function renderAsset(asset: Asset): HTMLElement {
   const figure = el("figure", "asset");
+  const sized = (node: HTMLImageElement | HTMLVideoElement) => {
+    if (asset.width && asset.height) {
+      node.width = asset.width;
+      node.height = asset.height;
+    }
+  };
   if (/\.mp4$/i.test(asset.src)) {
     // Short clips play like a GIF: silent, looping, inline on phones.
     const video = el("video");
@@ -15,6 +21,7 @@ function renderAsset(asset: Asset): HTMLElement {
     video.playsInline = true;
     video.preload = "metadata";
     video.setAttribute("aria-label", asset.alt);
+    sized(video);
     figure.append(video);
   } else {
     const img = el("img");
@@ -22,6 +29,7 @@ function renderAsset(asset: Asset): HTMLElement {
     img.alt = asset.alt;
     img.loading = "lazy";
     img.decoding = "async";
+    sized(img);
     figure.append(img);
   }
   if (asset.caption) figure.append(el("figcaption", undefined, asset.caption));
@@ -33,7 +41,31 @@ function paragraphs(text: string, className: string): HTMLParagraphElement[] {
   return text.split(/\n\s*\n/).map((p) => el("p", className, p.trim()));
 }
 
+/** "Next project" link at the bottom of every project page. */
+function renderNext(project: Project): HTMLElement {
+  const i = projects.indexOf(project);
+  const next = projects[(i + 1) % projects.length];
+  const nav = el("nav", "project__next");
+  nav.setAttribute("aria-label", "Next project");
+  const nextLink = el("a");
+  nextLink.href = projectUrl(next);
+  nextLink.append(el("span", "project__next-label", "Next project"), el("span", "project__next-title", next.title));
+  nav.append(nextLink);
+  return nav;
+}
+
+/** One-off layout: the pieces stacked edge to edge, exactly as designed. */
+function renderComposition(project: Project): DocumentFragment {
+  const frag = document.createDocumentFragment();
+  const h1 = el("h1", "visually-hidden", project.title);
+  const comp = el("div", "composition");
+  comp.append(...project.composition!.map(renderAsset));
+  frag.append(h1, comp, renderNext(project));
+  return frag;
+}
+
 function renderProject(project: Project): DocumentFragment {
+  if (project.composition?.length) return renderComposition(project);
   const frag = document.createDocumentFragment();
 
   // Header — left half: project name. Right half (lined up under the
@@ -108,16 +140,7 @@ function renderProject(project: Project): DocumentFragment {
     frag.append(credits);
   }
 
-  // Next project
-  const i = projects.indexOf(project);
-  const next = projects[(i + 1) % projects.length];
-  const nav = el("nav", "project__next");
-  nav.setAttribute("aria-label", "Next project");
-  const nextLink = el("a");
-  nextLink.href = projectUrl(next);
-  nextLink.append(el("span", "project__next-label", "Next project"), el("span", "project__next-title", next.title));
-  nav.append(nextLink);
-  frag.append(nav);
+  frag.append(renderNext(project));
 
   return frag;
 }
