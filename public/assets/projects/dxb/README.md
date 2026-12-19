@@ -1,7 +1,7 @@
 # dxb
 
 Assets for **DXB | Dubai Airport** (slug `dxb` in `src/projects.ts`).
-Currently empty — the project shows placeholder images until files are added here.
+`cover.webp` (hero) and `cover-thumb.webp` (hover preview) are in place.
 
 - `cover.webp` (or `.jpg`) — hero image (top of the project page)
 - `cover-thumb.webp` — small version that follows the cursor on the landing page

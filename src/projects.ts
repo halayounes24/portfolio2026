@@ -110,14 +110,16 @@ const lavinaTea: Project = {
   coverAlt: "Cover image for Lavina Tea",
 };
 
-// DXB | Dubai Airport — real details; images are placeholders until uploaded
-// to assets/projects/dxb/.
+// DXB | Dubai Airport — real cover (hero + hover) in assets/projects/dxb/.
 const dxb: Project = {
   ...placeholderProject(3, "Campaign", "2026"),
   slug: "dxb",
   title: "DXB | Dubai Airport",
   roles: ["Art Direction", "Graphic Design"],
-  coverAlt: "Cover image for DXB | Dubai Airport",
+  cover: "assets/projects/dxb/cover.webp",
+  coverAlt:
+    "Visit Dubai 'See it for yourself' campaign wrapped along the bridge outside Dubai Airport's Departures, with photo tiles of the city",
+  hoverImage: "assets/projects/dxb/cover-thumb.webp",
 };
 
 // Tabliyè — hero and gallery images in assets/projects/tabliye/.
