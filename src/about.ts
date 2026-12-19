@@ -20,7 +20,10 @@ const placeholder = (n: number): Photo => ({
 });
 
 // The large photo, shown before the grid at the same height.
-export const featured: Photo = { src: "assets/placeholders/asset-square.svg", alt: "Placeholder large photo" };
+export const featured: Photo = {
+  src: "assets/info/feature.webp",
+  alt: "Me presenting to a room, gesturing mid-sentence in front of a screen and a painted mural",
+};
 
 // Placeholders — replace with your own photos (9 fills the 3 x 3 grid).
 export const photos: Photo[] = Array.from({ length: 9 }, (_, i) => placeholder(i + 1));
