@@ -583,12 +583,18 @@ a { color: inherit; }
 .composition-band {
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding: 0 var(--gutter) var(--space-section);
+  padding: 0 var(--gutter);
   background: #131313; /* the artwork's own black, so the edges don't show */
 }
 .composition {
   max-width: 1400px;
   margin: 0 auto;
+}
+/* Space under the last piece = the gap from the closing sentence to the first
+   exhibition photo (155px of black under the text in the 2400px-wide piece,
+   plus the photo gap), so the end mirrors it. */
+.composition-band .composition {
+  padding-bottom: calc(min(100%, 1400px) * 155 / 2400 + clamp(8px, 1vw, 16px));
 }
 .composition .asset { margin: 0; }
 .composition__row { display: flex; }
