@@ -81,6 +81,20 @@ function renderHeader(project: Project): HTMLElement {
 
 /** One-off layout: the usual header strip, then the pieces stacked edge to
  *  edge, exactly as designed. */
+// Credits: label on the left, list in the right half under the tabs.
+function renderCredits(project: Project): HTMLElement | null {
+  if (!project.credits?.length) return null;
+  const credits = el("section", "project__credits");
+  const list = el("dl", "project__credits-list");
+  for (const c of project.credits) {
+    const item = el("div");
+    item.append(el("dt", "project__label", c.role), el("dd", "project__text", c.name));
+    list.append(item);
+  }
+  credits.append(el("h2", "project__label", "Credits"), list);
+  return credits;
+}
+
 function renderComposition(project: Project): DocumentFragment {
   const frag = document.createDocumentFragment();
   const [opening, ...rest] = project.composition!;
@@ -106,7 +120,10 @@ function renderComposition(project: Project): DocumentFragment {
   const comp = el("div", "composition");
   comp.append(...rest.map(renderPiece));
   band.append(comp);
-  frag.append(renderHeader(project), lead, band, renderNext(project));
+  frag.append(renderHeader(project), lead, band);
+  const credits = renderCredits(project);
+  if (credits) frag.append(credits);
+  frag.append(renderNext(project));
   return frag;
 }
 
@@ -153,18 +170,8 @@ function renderProject(project: Project): DocumentFragment {
     frag.append(gallery);
   }
 
-  // Credits: label on the left, list in the right half under the tabs.
-  if (project.credits?.length) {
-    const credits = el("section", "project__credits");
-    const list = el("dl", "project__credits-list");
-    for (const c of project.credits) {
-      const item = el("div");
-      item.append(el("dt", "project__label", c.role), el("dd", "project__text", c.name));
-      list.append(item);
-    }
-    credits.append(el("h2", "project__label", "Credits"), list);
-    frag.append(credits);
-  }
+  const credits = renderCredits(project);
+  if (credits) frag.append(credits);
 
   frag.append(renderNext(project));
 
