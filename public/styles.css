@@ -693,19 +693,23 @@ a { color: inherit; }
 }
 
 /* ---------- Contact ---------- */
-.contact__email {
-  display: inline-block;
-  margin-bottom: var(--space-section);
-  font-size: var(--fs-lead);
-  font-weight: 400;
+/* Email and LinkedIn: same row format, links set large. */
+.contact__links { max-width: 52rem; }
+.contact__links div { align-items: baseline; padding-block: 1.1rem; }
+.contact__links dd {
+  font-size: clamp(1.25rem, 2.2vw, 1.9rem);
   letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.contact__links a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  overflow-wrap: anywhere;
 }
-.contact__email:hover { color: var(--accent); }
-.contact__links { max-width: 40rem; }
+/* Phones: label above the link so the address stays on one line. */
+@media (max-width: 720px) {
+  .contact__links div { grid-template-columns: 1fr; row-gap: 0.35rem; }
+}
 
 
 /* ---------- Project hover preview (see src/hover-preview.ts) ----------
