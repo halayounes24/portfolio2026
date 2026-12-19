@@ -211,8 +211,11 @@ const fluidity: Project = {
   title: "Fluidity",
   roles: ["Art Direction", "Styling"],
   tagline: "Beautiful. Raw. Real.",
-  description:
-    "Fluidity is a personal project that presses the importance of being true to yourself and who you really are, in a world full of continuous pressure to conform into everything you are not.",
+  description: [
+    "Fluidity began with a single question: what happens to a person when they stop holding a shape that was never theirs?",
+    "We answered it with fabric. Across a series of studio portraits, the body almost disappears: veiled in white satin, swallowed by black, wrapped in a red that refuses to sit still. Only hands and feet break through, reaching, pointing, letting go. The draping borrows its gravity from Renaissance sculpture, but nothing here is carved in stone. The cloth falls the way it wants to, and the figure beneath it is free to do the same. The pomegranate runs through it all as a quiet symbol: prosperity that comes from within, split open rather than polished.",
+    "The result is less a series of images than a stance. Beautiful, raw, real: exactly as it should be.",
+  ].join("\n\n"),
   cover: `${F}cover.webp`,
   coverAlt: "Rows of tilted photo prints of draped figures, hands and pomegranates in red and grey, on a black background",
   hoverImage: `${F}cover-thumb.webp`,
