@@ -54,6 +54,8 @@ export interface Project {
    *  passkey. Its real content lives only in encrypted form (public/locked/). */
   locked?: boolean;
   /** Credits listed at the end of the project page (optional). */
+  /** Shown in the header next to Year and Role (left out when not set). */
+  client?: string;
   credits?: { role: string; name: string }[];
 }
 
@@ -100,9 +102,9 @@ const loccitane: Project = {
   coverAlt:
     "L'Occitane gift box illustrated with a moonlit village, surrounded by arch-shaped packaging, lanterns and L'Occitane products",
   hoverImage: "assets/projects/loccitane/cover-thumb.webp",
+  client: "L'Occitane En Provence",
   // Placeholder credits — replace with the real names.
   credits: [
-    { role: "Client", name: "L'Occitane En Provence" },
     { role: "Art Direction", name: "Hala Younes" },
     { role: "Styling", name: "Hala Younes" },
     { role: "Photography", name: "Photographer Name" },

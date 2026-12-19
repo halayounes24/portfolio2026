@@ -64,12 +64,15 @@ function renderHeader(project: Project): HTMLElement {
   about.append(el("h2", "project__label", "Project info"), ...paragraphs(project.description, "project__text"));
 
   const details = el("dl", "project__details");
-  for (const [label, value] of [
+  const rows: [string, string | undefined][] = [
+    ["Client", project.client],
     ["Year", project.year],
     ["Role", project.roles.join(" / ")],
-  ]) {
-    if (!value) continue; // e.g. year not known yet
+  ];
+  for (const [label, value] of rows) {
+    if (!value) continue; // e.g. client or year not known yet
     const item = el("div");
+    item.dataset.detail = label.toLowerCase();
     item.append(el("dt", "project__label", label), el("dd", "project__text", value));
     details.append(item);
   }
