@@ -84,6 +84,9 @@ function mountCursor(): void {
     if (event.pointerType !== "mouse") return;
     target.x = event.clientX;
     target.y = event.clientY;
+    // Over an always-dark area (e.g. Fluidity's black band), use the dark-mode
+    // colour so the circle still reads green-yellow in light mode.
+    dot.classList.toggle("on-dark", !!(event.target as Element | null)?.closest?.("[data-always-dark]"));
     if (!dot.classList.contains("is-visible")) {
       // First appearance: start on the pointer instead of flying in from the corner.
       pos.x = target.x;

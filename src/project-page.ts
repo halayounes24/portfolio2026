@@ -85,6 +85,7 @@ function renderComposition(project: Project): DocumentFragment {
   const frag = document.createDocumentFragment();
   // Always on black, edge to edge, whatever the colour theme.
   const band = el("div", "composition-band");
+  band.dataset.alwaysDark = ""; // the cursor circle uses its dark-mode colour here
   const comp = el("div", "composition");
   comp.append(...project.composition!.map(renderAsset));
   band.append(comp);

@@ -849,6 +849,8 @@ a { color: inherit; }
   transition: opacity 200ms;
 }
 .cursor-follower.is-visible { opacity: 1; }
+/* Over always-dark areas, use the dark theme's cursor colour in any theme. */
+.cursor-follower.on-dark { background: #e6ff12; }
 
 /* ---------- Footer ---------- */
 .footer {
