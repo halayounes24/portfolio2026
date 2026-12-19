@@ -5,13 +5,17 @@
  * To add a photo:
  *   1. upload it to public/assets/info/ (e.g. 01.jpg, 02.jpg …)
  *   2. add a line below: { src: "assets/info/01.jpg", alt: "What's in the photo" }
- * Photos are shown as squares (cropped to the centre), in this order,
- * three per row — nine photos make the full 3 x 3 grid.
+ * Photos are shown as squares (cropped to the centre unless `focus` says
+ * otherwise). The grid is shuffled into a random order on every visit;
+ * nine photos make the full 3 x 3 grid.
  */
 export interface Photo {
   src: string;
   /** Describe the photo for screen readers, e.g. "Me in Florence, red dress". */
   alt: string;
+  /** Which part to keep when cropping to a square (CSS object-position),
+   *  e.g. "50% 80%" keeps the lower part of a tall photo. Default: centre. */
+  focus?: string;
 }
 
 const placeholder = (n: number): Photo => ({
@@ -25,5 +29,21 @@ export const featured: Photo = {
   alt: "Me presenting to a room, gesturing mid-sentence in front of a screen and a painted mural",
 };
 
-// Placeholders — replace with your own photos (9 fills the 3 x 3 grid).
-export const photos: Photo[] = Array.from({ length: 9 }, (_, i) => placeholder(i + 1));
+// Grid photos (shuffled on every visit). Placeholders fill the rest of the 9.
+const real: Photo[] = [
+  {
+    src: "assets/info/01.webp",
+    alt: "Me in a gallery, looking up at sheer mint-green fabric houses suspended from the ceiling",
+    focus: "50% 58%",
+  },
+  {
+    src: "assets/info/02.webp",
+    alt: "A wide-angle selfie in a red-lit room with corrugated walls and a floor covered in banknotes",
+    focus: "50% 40%",
+  },
+];
+
+export const photos: Photo[] = [
+  ...real,
+  ...Array.from({ length: Math.max(0, 9 - real.length) }, (_, i) => placeholder(real.length + i + 1)),
+];
