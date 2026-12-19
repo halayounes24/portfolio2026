@@ -583,7 +583,7 @@ a { color: inherit; }
 .composition-band {
   width: 100vw;
   margin-left: calc(50% - 50vw);
-  padding: 0 var(--gutter);
+  padding: 0 var(--gutter) var(--space-section);
   background: #131313; /* the artwork's own black, so the edges don't show */
 }
 .composition {
