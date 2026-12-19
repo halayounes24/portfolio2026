@@ -27,6 +27,18 @@ function renderRow(project: Project): HTMLLIElement {
   name.append(el("h3", "project-row__title", project.title), tagline);
 
   link.append(meta, name, el("p", "project-row__roles", project.roles.join(" / ")));
+
+  // Touch screens have no hover, so the hover photo is shown as a small
+  // square at the end of the row instead (hidden on desktop by CSS).
+  if (project.hoverImage) {
+    link.classList.add("has-thumb");
+    const thumb = el("img", "project-row__thumb");
+    thumb.src = project.hoverImage;
+    thumb.alt = "";
+    thumb.loading = "lazy";
+    thumb.decoding = "async";
+    link.append(thumb);
+  }
   item.append(link);
   return item;
 }

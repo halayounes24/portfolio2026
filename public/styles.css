@@ -361,6 +361,34 @@ a { color: inherit; }
 .project-row__lock { margin-left: 0.35rem; color: var(--muted); }
 .project-row__lock::before { content: "· "; }
 
+/* Touch screens: the hover photo becomes a static square at the end of the
+   row (desktop keeps the floating hover preview instead). */
+.project-row__thumb { display: none; }
+@media (hover: none) {
+  /* Same arrangement for every row, photo or not, so the list stays even. */
+  .project-row__link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "meta  thumb"
+      "title thumb"
+      "roles thumb";
+    row-gap: 0.5rem;
+  }
+  .project-row__roles {
+    text-align: left;
+    max-width: none;
+  }
+  .project-row__thumb {
+    display: block;
+    grid-area: thumb;
+    align-self: center;
+    width: clamp(4.5rem, 22vw, 7rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: var(--line);
+  }
+}
+
 /* Hovering (or tabbing to) a row makes its strip taller and its text italic… */
 .project-row__link:hover,
 .project-row__link:focus-visible {
