@@ -83,9 +83,12 @@ function renderHeader(project: Project): HTMLElement {
  *  edge, exactly as designed. */
 function renderComposition(project: Project): DocumentFragment {
   const frag = document.createDocumentFragment();
+  // Always on black, edge to edge, whatever the colour theme.
+  const band = el("div", "composition-band");
   const comp = el("div", "composition");
   comp.append(...project.composition!.map(renderAsset));
-  frag.append(renderHeader(project), comp, renderNext(project));
+  band.append(comp);
+  frag.append(renderHeader(project), band, renderNext(project));
   return frag;
 }
 
