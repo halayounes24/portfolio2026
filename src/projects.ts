@@ -254,7 +254,7 @@ const fluidity: Project = {
     { src: `${F}comp-26.webp`, width: 2400, height: 170, alt: "" },
     { src: `${F}comp-27.webp`, width: 2400, height: 907, alt: "Two posters: a pomegranate held upside down, and hands holding an open pomegranate" },
     { src: `${F}comp-28.webp`, width: 2400, height: 199, alt: "" },
-    { src: `${F}comp-29.webp`, width: 2400, height: 549, alt: "fluidity is a personal project that presses the importance of being true to yourself and who you really are in a world full of continuous pressure to conform into everything you are not. Feedback is welcome, appreciations are appreciated." },
+    { src: `${F}comp-29.webp`, width: 2400, height: 290, alt: "fluidity is a personal project that presses the importance of being true to yourself and who you really are in a world full of continuous pressure to conform into everything you are not." },
   ],
 };
 
