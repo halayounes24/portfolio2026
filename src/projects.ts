@@ -199,6 +199,7 @@ const fluidity: Project = {
   slug: "fluidity",
   title: "Fluidity",
   roles: ["Art Direction", "Styling"],
+  hoverImage: "assets/projects/fluidity/cover-thumb.webp",
   coverAlt: "Cover image for Fluidity",
 };
 
