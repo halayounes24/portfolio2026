@@ -1,10 +1,10 @@
 # fluidity
 
-Assets for **Fluidity** (slug `fluidity` in `src/projects.ts`).
-`cover.webp` (hero) and `cover-thumb.webp` (hover preview) are in place.
+Assets for **Fluidity** (slug `fluidity` in `src/projects.ts`), taken from the
+Behance project (behance.net/gallery/82535369/Fluidity) at full uploaded size.
 
-- `cover.webp` (or `.jpg`) — hero image (top of the project page)
-- `cover-thumb.webp` — small version that follows the cursor on the landing page
-- `01.webp`, `02.webp`, … — further images shown below the hero, in order
-
-See `public/assets/README.md` for naming and size guidelines.
+- `cover.webp` / `cover-thumb.webp` — hero and hover preview
+- `water.mp4`, `dynamics.mp4`, `opening.mp4` (+ `-poster.webp`) — the project's
+  animated GIFs, converted to short looping videos
+- `pomegranate.webp` — beside the "Pomegranate for prosperity" text
+- `triptych-1/2.webp`, `diptych-1/2.webp`, `posters.webp` — further images (2400px)

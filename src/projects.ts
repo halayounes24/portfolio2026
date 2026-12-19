@@ -195,15 +195,68 @@ const ajman: Project = {
   coverAlt: "Cover image for Ajman University Executive Education",
 };
 
-// Fluidity — real cover (hero + hover) in assets/projects/fluidity/.
+// Fluidity — write-up and media from the Behance project
+// (behance.net/gallery/82535369/Fluidity), in assets/projects/fluidity/.
+const F = "assets/projects/fluidity/";
 const fluidity: Project = {
   ...placeholderProject(8, "Exhibition", "2019"),
   slug: "fluidity",
   title: "Fluidity",
   roles: ["Art Direction", "Styling"],
-  cover: "assets/projects/fluidity/cover.webp",
+  tagline: "Beautiful. Raw. Real.",
+  description: [
+    "Fluidity is a personal project that presses the importance of being true to yourself and who you really are, in a world full of continuous pressure to conform into everything you are not.",
+    "Fluidity (noun): the ability of a substance to flow easily.",
+  ].join("\n\n"),
+  cover: `${F}cover.webp`,
   coverAlt: "Rows of tilted photo prints of draped figures, hands and pomegranates in red and grey, on a black background",
-  hoverImage: "assets/projects/fluidity/cover-thumb.webp",
+  hoverImage: `${F}cover-thumb.webp`,
+  sections: [
+    {
+      heading: "Be like water",
+      body: [
+        "“Be like water making its way through cracks. Do not be assertive, but adjust to the object, and you shall find a way around or through it. If nothing within you stays rigid, outward things will disclose themselves.”",
+        "“Empty your mind, be formless. Shapeless, like water. If you put water into a cup, it becomes the cup. You put water into a bottle and it becomes the bottle. You put it in a teapot, it becomes the teapot. Now, water can flow or it can crash. Be water, my friend.” — Bruce Lee",
+      ].join("\n\n"),
+      asset: {
+        src: `${F}water.mp4`,
+        poster: `${F}water-poster.webp`,
+        alt: "Animation: hands reaching out from white fabric, alternating with a red \"fluid\" title card",
+      },
+    },
+    {
+      heading: "Dynamics",
+      body: [
+        "The art of existence with no distinctive form, in a fluid form, that keeps the object from yielding to exterior pressures, has the capacity to change perceptions.",
+        "It's like what you put in a distinctive rigid form, usually abides to its shape, as if what you put in, is not the exact thing you get out before conforming to the pressures that constitute its shape, therefore its functionality, emotion and purpose.",
+        "But when you put the object in an ever so fluid form, without exposing it to the pressure of change, it comes out in any form it desires. It comes out exactly as it is. Beautiful. Raw. Real.",
+      ].join("\n\n"),
+      asset: {
+        src: `${F}dynamics.mp4`,
+        poster: `${F}dynamics-poster.webp`,
+        alt: "Black satin billowing against a teal sky, two hands reaching up from below",
+      },
+    },
+    {
+      heading: "Pomegranate for prosperity",
+      body: "Prosperity is from within.",
+      asset: {
+        src: `${F}pomegranate.webp`,
+        alt: "Poster: a hand in a red sleeve holding an open pomegranate, with the definition of fluidity",
+      },
+    },
+  ],
+  gallery: [
+    { src: `${F}opening.mp4`, poster: `${F}opening-poster.webp`, alt: "Red fabric flying against a teal sky" },
+    { src: `${F}triptych-1.webp`, alt: "Three portraits: a figure draped in white, a hand reaching from white fabric, hands raised over a red-draped head" },
+    { src: `${F}triptych-2.webp`, alt: "Three portraits: a red-hooded figure, bare feet tangled in black fabric, a figure in black satin" },
+    { src: `${F}diptych-1.webp`, alt: "A pointed foot wrapped in black fabric, and folds of red fabric" },
+    { src: `${F}diptych-2.webp`, alt: "Hands against a red-draped face, and a hand holding white fabric" },
+    { src: `${F}posters.webp`, alt: "Two posters: a pomegranate held upside down, and hands holding an open pomegranate" },
+  ],
+  credits: [
+    { role: "In collaboration with", name: "Jude Al-Safadi" },
+  ],
 };
 
 // Office of Development Affairs — locked: content is encrypted in
