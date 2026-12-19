@@ -54,22 +54,9 @@ function renderNext(project: Project): HTMLElement {
   return nav;
 }
 
-/** One-off layout: the pieces stacked edge to edge, exactly as designed. */
-function renderComposition(project: Project): DocumentFragment {
-  const frag = document.createDocumentFragment();
-  const h1 = el("h1", "visually-hidden", project.title);
-  const comp = el("div", "composition");
-  comp.append(...project.composition!.map(renderAsset));
-  frag.append(h1, comp, renderNext(project));
-  return frag;
-}
-
-function renderProject(project: Project): DocumentFragment {
-  if (project.composition?.length) return renderComposition(project);
-  const frag = document.createDocumentFragment();
-
-  // Header — left half: project name. Right half (lined up under the
-  // header tabs): Project info, then Year and Role.
+/** Header strip: project name (left half); Project info, Year and Role
+ *  (right half, lined up under the header tabs). */
+function renderHeader(project: Project): HTMLElement {
   const header = el("header", "project__header");
 
   const info = el("div", "project__info");
@@ -89,6 +76,24 @@ function renderProject(project: Project): DocumentFragment {
   info.append(about, details);
 
   header.append(el("h1", "project__title", project.title), info);
+  return header;
+}
+
+/** One-off layout: the usual header strip, then the pieces stacked edge to
+ *  edge, exactly as designed. */
+function renderComposition(project: Project): DocumentFragment {
+  const frag = document.createDocumentFragment();
+  const comp = el("div", "composition");
+  comp.append(...project.composition!.map(renderAsset));
+  frag.append(renderHeader(project), comp, renderNext(project));
+  return frag;
+}
+
+function renderProject(project: Project): DocumentFragment {
+  if (project.composition?.length) return renderComposition(project);
+  const frag = document.createDocumentFragment();
+
+  const header = renderHeader(project);
 
   // Hero image (the project's cover), shown at its natural shape.
   const hero = el("figure", "project__hero");

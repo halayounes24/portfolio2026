@@ -211,15 +211,14 @@ const fluidity: Project = {
   title: "Fluidity",
   roles: ["Art Direction", "Styling"],
   tagline: "Beautiful. Raw. Real.",
-  description: [
+  description:
     "Fluidity is a personal project that presses the importance of being true to yourself and who you really are, in a world full of continuous pressure to conform into everything you are not.",
-    "Fluidity (noun): the ability of a substance to flow easily.",
-  ].join("\n\n"),
   cover: `${F}cover.webp`,
   coverAlt: "Rows of tilted photo prints of draped figures, hands and pomegranates in red and grey, on a black background",
   hoverImage: `${F}cover-thumb.webp`,
   credits: [{ role: "In collaboration with", name: "Jude Al-Safadi" }],
-  // Shown as a one-off: the Behance layout as is, piece by piece, no gaps.
+  // Shown as a one-off: the usual header strip, then the Behance layout as is,
+  // piece by piece, no gaps.
   composition: [
     { src: `${F}opening.mp4`, poster: `${F}opening-poster.webp`, width: 1400, height: 590, alt: "Animation: red fabric flying against a teal sky" },
     { src: `${F}comp-01.webp`, width: 2400, height: 704, alt: "fluidity /fluːˈɪdɪti/ noun — the ability of a substance to flow easily." },
