@@ -1,2 +1,5 @@
 node_modules/
 dist/
+# Plain (unencrypted) content of locked projects. Never committed: only the
+# encrypted copies in public/locked/ are. See scripts/lock.mjs.
+private/

@@ -300,7 +300,6 @@ a { color: inherit; }
 /* Left side, top to bottom: "type / year", then the project name. */
 .project-row__meta {
   grid-area: meta;
-  display: grid;
   margin: 0;
   font-size: var(--fs-label);
   font-weight: 500;
@@ -357,6 +356,10 @@ a { color: inherit; }
 @media (max-width: 720px) {
   .project-row__roles { max-width: 22ch; }
 }
+
+/* "Locked" marker after type / year on private projects. */
+.project-row__lock { margin-left: 0.35rem; color: var(--muted); }
+.project-row__lock::before { content: "· "; }
 
 /* Hovering (or tabbing to) a row makes its strip taller and its text italic… */
 .project-row__link:hover,
@@ -536,6 +539,34 @@ a { color: inherit; }
   margin-top: 0.5rem;
   color: var(--muted);
 }
+
+/* Locked projects: passkey form in the right half of the header. */
+.lock { display: grid; gap: 0.35rem; max-width: 34rem; }
+.lock .project__label { text-transform: uppercase; }
+.lock__row { display: flex; gap: 0.5rem; margin-top: 0.85rem; }
+.lock__input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--fg);
+  font-size: var(--fs-body);
+}
+.lock__input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lock__button {
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: var(--fs-ui);
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.lock__button:disabled { opacity: 0.5; cursor: wait; }
+.lock__status { min-height: 1.4em; margin: 0.25rem 0 0; color: var(--muted); font-size: var(--fs-label); }
+.lock a { text-underline-offset: 0.2em; }
 
 /* Credits: same grid as the project header — "Credits" in the left half,
    role / name rows in the right half, lined up under the header tabs. */

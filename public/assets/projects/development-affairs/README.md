@@ -1,10 +1,10 @@
-# development-affairs
+# development-affairs — LOCKED PROJECT
 
-Assets for **Office of Development Affairs** (slug `development-affairs` in `src/projects.ts`).
-Currently empty — the project shows placeholder images until files are added here.
+**Office of Development Affairs** is a private project. Do **not** upload its images here:
+everything in this repository is public, so anything placed here can be seen
+by anyone, passkey or not.
 
-- `cover.webp` (or `.jpg`) — hero image (top of the project page)
-- `cover-thumb.webp` — small version that follows the cursor on the landing page
-- `01.webp`, `02.webp`, … — further images shown below the hero, in order
-
-See `public/assets/README.md` for naming and size guidelines.
+Instead, send the images and text to Claude. They go into the git-ignored
+`private/development-affairs/` folder and are encrypted with the passkey into
+`public/locked/development-affairs.json` (see `scripts/lock.mjs`). Only the encrypted file
+is published.

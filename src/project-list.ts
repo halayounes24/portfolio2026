@@ -15,6 +15,10 @@ function renderRow(project: Project): HTMLLIElement {
   if (project.hoverImage) link.dataset.hoverImage = project.hoverImage;
 
   const meta = el("p", "project-row__meta", [project.type, project.year].filter(Boolean).join(" / "));
+  if (project.locked) {
+    link.classList.add("is-locked");
+    meta.append(el("span", "project-row__lock", "Locked"));
+  }
 
   // Name + one-liner share the "title" area so the closed one-liner takes no space.
   const name = el("div", "project-row__name");

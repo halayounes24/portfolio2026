@@ -1,5 +1,6 @@
 import { coverTransitionName, el } from "./dom.js";
 import { findProject, projects, projectUrl, type Asset, type Project } from "./projects.js";
+import { rememberedPasskey, unlock, WrongPasskey } from "./lock.js";
 
 function renderAsset(asset: Asset): HTMLElement {
   const figure = el("figure", "asset");
@@ -127,9 +128,77 @@ function renderNotFound(): DocumentFragment {
   return frag;
 }
 
+/** Locked project: title + passkey form; the content appears once unlocked. */
+function renderLocked(project: Project, root: HTMLElement): DocumentFragment {
+  const frag = document.createDocumentFragment();
+  const header = el("header", "project__header");
+  const info = el("div", "project__info");
+
+  const form = el("form", "lock");
+  form.noValidate = true;
+  const label = el("label", "project__label", "Private project");
+  label.htmlFor = "passkey";
+  const note = el(
+    "p",
+    "project__text",
+    "This project is shared on request. Enter the passkey you were given to view it.",
+  );
+  const row = el("div", "lock__row");
+  const input = el("input", "lock__input");
+  input.id = "passkey";
+  input.type = "password";
+  input.autocomplete = "off";
+  input.spellcheck = false;
+  input.placeholder = "Passkey";
+  const button = el("button", "lock__button", "Unlock");
+  button.type = "submit";
+  row.append(input, button);
+  const status = el("p", "lock__status");
+  status.setAttribute("role", "status");
+  const ask = el("p", "project__text");
+  const askLink = el("a", undefined, "Ask me for access");
+  askLink.href = "contact.html";
+  ask.append(askLink);
+  form.append(label, note, row, status, ask);
+  info.append(form);
+
+  header.append(el("h1", "project__title", project.title), info);
+  frag.append(header);
+
+  const open = async (passkey: string, quiet = false) => {
+    button.disabled = true;
+    status.textContent = quiet ? "" : "Unlocking…";
+    try {
+      const content = await unlock(project, passkey);
+      root.replaceChildren(renderProject({ ...project, ...content, locked: false }));
+    } catch (err) {
+      button.disabled = false;
+      if (quiet) return;
+      status.textContent =
+        err instanceof WrongPasskey ? "That passkey didn't work. Check it and try again." : String((err as Error).message);
+      input.select();
+    }
+  };
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const value = input.value.trim();
+    if (value) void open(value);
+  });
+
+  // Already unlocked another project this visit? Try the same passkey.
+  const saved = rememberedPasskey();
+  if (saved) void open(saved, true);
+  else queueMicrotask(() => input.focus());
+
+  return frag;
+}
+
 const root = document.querySelector<HTMLElement>("#project");
 if (root) {
   const project = findProject(new URLSearchParams(location.search).get("p"));
-  root.replaceChildren(project ? renderProject(project) : renderNotFound());
+  root.replaceChildren(
+    !project ? renderNotFound() : project.locked ? renderLocked(project, root) : renderProject(project),
+  );
   document.title = `${project ? project.title : "Not found"} — Hala Younes`;
 }

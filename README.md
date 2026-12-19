@@ -21,6 +21,7 @@ One-page static site: HTML + CSS + TypeScript (compiled with `tsc`, no bundler).
   - `about-page.ts` — renders that grid
   - `theme.ts` — colour themes and the header switcher (circles)
   - `hover-preview.ts` — the small photo (a copy of the cover) that glides after the cursor over a project row (set `hoverImage` in `projects.ts`)
+  - `lock.ts` — decrypts locked projects with the visitor's passkey
   - `cursor.ts` — the green-yellow circle that follows the mouse (colour per theme: `--cursor` in `styles.css`)
   - `main.ts` — landing page entry point
   - `dom.ts` — small DOM helpers
@@ -29,6 +30,21 @@ One-page static site: HTML + CSS + TypeScript (compiled with `tsc`, no bundler).
 `npm run build` compiles TypeScript, copies `public/` into `dist/`, then runs
 `scripts/stamp.mjs`, which adds `?v=<hash>` to every CSS/JS reference so
 visitors always get the latest files after a deploy (no stale cached styles).
+
+## Locked projects
+Some projects (City Briefings, GITEX, Office of Development Affairs) are private.
+They're listed on the landing page, but their pages ask for a passkey.
+
+- Their content (description, images, credits) is **encrypted** with the passkey
+  and published only as `public/locked/<slug>.json`. Without the passkey it can't
+  be read, even though the repository and site are public.
+- The plain content lives in `private/<slug>/content.json` plus its images. That
+  folder is git-ignored and never committed. **Don't upload locked projects'
+  images to `public/assets/`**: they'd be public.
+- To update or re-encrypt: `PASSKEY='…' node scripts/lock.mjs`, then commit
+  `public/locked/`. Changing the passkey = re-running this with a new one (everyone
+  then needs the new passkey).
+- The passkey itself is never stored in the repository.
 
 ## Colour themes
 Visitors pick a theme with the circles in the header; the choice is remembered.

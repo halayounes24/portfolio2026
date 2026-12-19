@@ -38,6 +38,9 @@ export interface Project {
   sections?: Section[];
   /** Extra images shown below the sections, full width, in order (optional). */
   gallery?: Asset[];
+  /** Private project: listed on the landing page, but its page asks for a
+   *  passkey. Its real content lives only in encrypted form (public/locked/). */
+  locked?: boolean;
   /** Credits listed at the end of the project page (optional). */
   credits?: { role: string; name: string }[];
 }
@@ -59,6 +62,18 @@ function placeholderProject(n: number, type: string, year: string): Project {
     coverAlt: `Cover image for project ${n}`,
     description: "A short description of the project: what it is, who it was for, and what you did.",
     tagline: "A one-line description of the project.",
+  };
+}
+
+/** A private project: only its name, type, year and roles are public. */
+function lockedProject(n: number, type: string, year: string): Project {
+  return {
+    ...placeholderProject(n, type, year),
+    locked: true,
+    description: "",
+    tagline: "Private project. Available on request.",
+    cover: "",
+    coverAlt: "",
   };
 }
 
@@ -147,24 +162,22 @@ const tabliye: Project = {
   ],
 };
 
-// GITEX — real details; images are placeholders until uploaded
-// to assets/projects/gitex/.
+// GITEX — locked: content is encrypted in public/locked/gitex.json
+// (plain source in the git-ignored private/gitex/, see scripts/lock.mjs).
 const gitex: Project = {
-  ...placeholderProject(6, "Event", "2024"),
+  ...lockedProject(6, "Event", "2024"),
   slug: "gitex",
   title: "GITEX",
   roles: ["Art Direction", "Graphic Design"],
-  coverAlt: "Cover image for GITEX",
 };
 
-// City Briefings — real details; images are placeholders until uploaded
-// to assets/projects/city-briefings/.
+// City Briefings — locked: content is encrypted in public/locked/city-briefings.json
+// (plain source in the git-ignored private/city-briefings/, see scripts/lock.mjs).
 const cityBriefings: Project = {
-  ...placeholderProject(4, "Event", "2025-2026"),
+  ...lockedProject(4, "Event", "2025-2026"),
   slug: "city-briefings",
   title: "City Briefings",
   roles: ["Art Direction", "Graphic Design"],
-  coverAlt: "Cover image for City Briefings",
 };
 
 
@@ -187,14 +200,14 @@ const fluidity: Project = {
   coverAlt: "Cover image for Fluidity",
 };
 
-// Office of Development Affairs — real details; images to come
-// (assets/projects/development-affairs/).
+// Office of Development Affairs — locked: content is encrypted in
+// public/locked/development-affairs.json (plain source in the git-ignored
+// private/development-affairs/, see scripts/lock.mjs).
 const developmentAffairs: Project = {
-  ...placeholderProject(9, "Branding", "2023-2025"),
+  ...lockedProject(9, "Branding", "2023-2025"),
   slug: "development-affairs",
   title: "Office of Development Affairs",
   roles: ["Art Direction", "Graphic Design", "Training"],
-  coverAlt: "Cover image for Office of Development Affairs",
 };
 
 // The Enzo Mari Chair — real details; images to come
