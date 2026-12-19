@@ -49,6 +49,10 @@ const real: Photo[] = [
     src: "assets/info/04.webp",
     alt: "Me at the control desk in a headset during City Briefings, the arena's LED screens glowing behind me",
   },
+  {
+    src: "assets/info/05.webp",
+    alt: "Me mid-stride against a white wall, looking up, holding a small notebook",
+  },
 ];
 
 export const photos: Photo[] = [
