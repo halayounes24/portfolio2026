@@ -81,7 +81,6 @@ html {
 
 body {
   margin: 0;
-  text-transform: uppercase; /* all text on the site is set in capitals */
   background: var(--bg);
   color: var(--fg);
   font-size: var(--fs-body);
@@ -99,6 +98,28 @@ img { display: block; max-width: 100%; }
 
 /* Form controls don't inherit the page font by default. */
 button, input, select, textarea { font: inherit; }
+
+/* Casing rule: titles, labels and navigation are set in capitals;
+   paragraphs and descriptions stay in sentence case (as written). */
+.site-header__name,
+.tabs-nav a,
+.back-link,
+.footer,
+.page__title,
+.project__title,
+.project__label,
+.project__details dd,
+.project__credits-list dd,
+.project__next-label,
+.project__next-title,
+.project-row__meta,
+.project-row__title,
+.project-row__roles,
+.about__opener,
+.about__question,
+.info__list dt {
+  text-transform: uppercase;
+}
 
 /* Heavy condensed style — only for short titles (a few words at most). */
 .page__title,
@@ -580,7 +601,14 @@ a { color: inherit; }
   max-width: 60ch;
   line-height: 1.6;
 }
-.about__story em { font-weight: 700; }
+/* "So who am I?" — a small bold title introducing the last paragraph. */
+.about__question {
+  margin: 1.6rem 0 0;
+  font-size: var(--fs-body);
+  font-weight: 700;
+  line-height: 1.6;
+}
+.about__question + p { margin-top: 0.15rem; }
 
 /* The opening line reads like the first line of a story: larger, set apart. */
 .about__opener {
