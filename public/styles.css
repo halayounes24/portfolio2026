@@ -96,6 +96,16 @@ img { display: block; max-width: 100%; }
   color: #2b00ff;
 }
 
+/* Landing intro: first line highlighted in the selection colours, in both themes. */
+.intro__highlight {
+  background: #d4ff00;
+  color: #2b00ff;
+  padding: 0 0.08em;
+  margin: 0 -0.08em; /* the box reaches past the text without shifting it */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* Form controls don't inherit the page font by default. */
 button, input, select, textarea { font: inherit; }
 
