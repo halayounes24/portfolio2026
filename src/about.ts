@@ -41,6 +41,10 @@ const real: Photo[] = [
     alt: "A wide-angle selfie in a red-lit room with corrugated walls and a floor covered in banknotes",
     focus: "50% 40%",
   },
+  {
+    src: "assets/info/03.webp",
+    alt: "Translucent orange acrylic columns casting pink and amber light across a concrete floor",
+  },
 ];
 
 export const photos: Photo[] = [
