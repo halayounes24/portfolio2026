@@ -63,6 +63,14 @@ const real: Photo[] = [
     alt: "Me standing beneath an iridescent ceiling installation that casts pink and green light over stone steps",
     focus: "50% 65%",
   },
+  {
+    src: "assets/info/08.webp",
+    alt: "A whiteboard from a workshop: a hand-drawn map, sticky notes with figures, and \u201cOne Team for Oman!\u201d",
+  },
+  {
+    src: "assets/info/09.webp",
+    alt: "An abstract blur of warm ochre, rust and brown light",
+  },
 ];
 
 export const photos: Photo[] = [
