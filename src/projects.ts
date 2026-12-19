@@ -5,6 +5,9 @@ export interface Asset {
   caption?: string;
   /** For videos: a still image shown while the video loads. */
   poster?: string;
+  /** In a composition: set apart by a small gap (e.g. photos added after the
+   *  Behance layout) instead of sitting edge to edge. */
+  spaced?: boolean;
   /** Natural size in pixels (optional): reserves space before it loads. */
   width?: number;
   height?: number;
@@ -255,6 +258,10 @@ const fluidity: Project = {
     { src: `${F}comp-27.webp`, width: 2400, height: 907, alt: "Two posters: a pomegranate held upside down, and hands holding an open pomegranate" },
     { src: `${F}comp-28.webp`, width: 2400, height: 199, alt: "" },
     { src: `${F}comp-29.webp`, width: 2400, height: 370, alt: "fluidity is a personal project that presses the importance of being true to yourself and who you really are in a world full of continuous pressure to conform into everything you are not." },
+    // Exhibition photos (sent directly, not on Behance).
+    { src: `${F}exhibition-01.webp`, width: 2000, height: 1375, alt: "The exhibition: six framed Fluidity prints lit on a dark wall, a visitor blurred in motion, and a red string installation", spaced: true },
+    [{ src: `${F}exhibition-02.webp`, width: 2000, height: 1333, alt: "A visitor holding the exhibition booklet, CORE @ The Corner, in front of the framed prints", spaced: true },
+     { src: `${F}exhibition-03.webp`, width: 2000, height: 1333, alt: "The six framed Fluidity prints on the gallery wall, seen at an angle", spaced: true }],
   ],
 };
 

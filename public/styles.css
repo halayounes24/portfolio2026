@@ -592,6 +592,10 @@ a { color: inherit; }
 }
 .composition .asset { margin: 0; }
 .composition__row { display: flex; }
+/* Pieces added after the Behance layout (exhibition photos): small gaps. */
+.composition > .asset--spaced,
+.composition__row--spaced { margin-top: clamp(8px, 1vw, 16px); }
+.composition__row--spaced { gap: clamp(8px, 1vw, 16px); }
 /* Hide the outermost pixel on each side of the artwork (exports can carry a
    lighter edge line); the band behind is the same black. */
 .composition > .asset img,

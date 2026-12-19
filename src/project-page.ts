@@ -3,7 +3,7 @@ import { findProject, projects, projectUrl, type Asset, type Project } from "./p
 import { rememberedPasskey, unlock, WrongPasskey } from "./lock.js";
 
 function renderAsset(asset: Asset): HTMLElement {
-  const figure = el("figure", "asset");
+  const figure = el("figure", asset.spaced ? "asset asset--spaced" : "asset");
   const sized = (node: HTMLImageElement | HTMLVideoElement) => {
     if (asset.width && asset.height) {
       node.width = asset.width;
@@ -89,6 +89,7 @@ function renderComposition(project: Project): DocumentFragment {
   const renderPiece = (piece: Asset | Asset[]): HTMLElement => {
     if (!Array.isArray(piece)) return renderAsset(piece);
     const row = el("div", "composition__row");
+    if (piece.every((asset) => asset.spaced)) row.classList.add("composition__row--spaced");
     for (const asset of piece) {
       const node = renderAsset(asset);
       if (asset.width && asset.height) node.style.flexGrow = String(asset.width / asset.height);
