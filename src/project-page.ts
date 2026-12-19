@@ -65,8 +65,8 @@ function renderHeader(project: Project): HTMLElement {
 
   const details = el("dl", "project__details");
   const rows: [string, string | undefined][] = [
-    ["Client", project.client],
     ["Year", project.year],
+    ["Client", project.client],
     ["Role", project.roles.join(" / ")],
   ];
   for (const [label, value] of rows) {
