@@ -228,6 +228,7 @@ const enzoMariChair: Project = {
 
 export const projects: Project[] = [
   loccitane,
+  enzoMariChair,
   lavinaTea,
   dxb,
   cityBriefings,
@@ -236,7 +237,6 @@ export const projects: Project[] = [
   ajman,
   fluidity,
   developmentAffairs,
-  enzoMariChair,
 ];
 
 export function findProject(slug: string | null): Project | undefined {
