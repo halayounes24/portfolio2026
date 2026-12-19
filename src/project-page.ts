@@ -263,5 +263,5 @@ if (root) {
   root.replaceChildren(
     !project ? renderNotFound() : project.locked ? renderLocked(project, root) : renderProject(project),
   );
-  document.title = `${project ? project.title : "Not found"} — Hala Younes`;
+  document.title = `${project ? project.title : "Not found"} | Hala Younes`;
 }

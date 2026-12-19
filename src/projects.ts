@@ -231,7 +231,7 @@ const fluidity: Project = {
   // piece by piece, no gaps.
   composition: [
     { src: `${F}opening.mp4`, poster: `${F}opening-poster.webp`, width: 1400, height: 590, alt: "Animation: red fabric flying against a teal sky" },
-    { src: `${F}comp-01.webp`, width: 2400, height: 704, alt: "fluidity /fluːˈɪdɪti/ noun — the ability of a substance to flow easily." },
+    { src: `${F}comp-01.webp`, width: 2400, height: 704, alt: "fluidity /fluːˈɪdɪti/ noun: the ability of a substance to flow easily." },
     { src: `${F}comp-02.webp`, width: 2400, height: 1010, alt: "“Be like water making its way through cracks. Do not be assertive, but adjust to the object, and you shall find a way around or through it. If nothing within you stays rigid, outward things will disclose themselves.” Beside it, a figure draped in white fabric." },
     { src: `${F}comp-03.webp`, width: 2400, height: 898, alt: "Beautiful. Raw. Real." },
     { src: `${F}comp-04.webp`, width: 2400, height: 876, alt: "“Empty your mind, be formless. Shapeless, like water. If you put water into a cup, it becomes the cup. You put water into a bottle and it becomes the bottle. You put it in a teapot, it becomes the teapot. Now, water can flow or it can crash. Be water, my friend.”" },
@@ -244,7 +244,7 @@ const fluidity: Project = {
     { src: `${F}comp-11.webp`, width: 2400, height: 1271, alt: "Three portraits: a figure draped in white, a hand reaching from white fabric, hands raised over a red-draped head" },
     { src: `${F}comp-12.webp`, width: 2400, height: 1268, alt: "Three portraits: a red-hooded figure, bare feet tangled in black fabric, a figure in black satin" },
     { src: `${F}comp-13.webp`, width: 2400, height: 943, alt: "A figure veiled in grey satin" },
-    { src: `${F}comp-14.webp`, width: 2400, height: 799, alt: "Beautiful. Raw. Real. — over the veiled figure" },
+    { src: `${F}comp-14.webp`, width: 2400, height: 799, alt: "“Beautiful. Raw. Real.” over the veiled figure" },
     { src: `${F}comp-15.webp`, width: 2400, height: 567, alt: "" },
     { src: `${F}comp-16.webp`, width: 2400, height: 419, alt: "" },
     [{ src: `${F}comp-17.webp`, width: 765, height: 1548, alt: "Beautiful. Raw. Real." },
