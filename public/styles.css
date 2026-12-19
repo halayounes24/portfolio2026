@@ -584,7 +584,7 @@ a { color: inherit; }
   width: 100vw;
   margin-left: calc(50% - 50vw);
   padding: 0 var(--gutter);
-  background: #121212;
+  background: #131313; /* the artwork's own black, so the edges don't show */
 }
 .composition {
   max-width: 1400px;
@@ -592,6 +592,12 @@ a { color: inherit; }
 }
 .composition .asset { margin: 0; }
 .composition__row { display: flex; }
+/* Hide the outermost pixel on each side of the artwork (exports can carry a
+   lighter edge line); the band behind is the same black. */
+.composition > .asset img,
+.composition > .asset video { clip-path: inset(0 1px); }
+.composition__row > .asset:first-child :is(img, video) { clip-path: inset(0 0 0 1px); }
+.composition__row > .asset:last-child :is(img, video) { clip-path: inset(0 1px 0 0); }
 .composition__row > .asset { flex: 1 1 0; min-width: 0; }
 .composition__row > .asset img,
 .composition__row > .asset video { height: 100%; object-fit: cover; }

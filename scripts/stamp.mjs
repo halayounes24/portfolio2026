@@ -36,4 +36,33 @@ for (const f of files) {
   }
 }
 
-console.log(`stamped CSS/JS references with ?v=${v}`);
+// Media: images/videos named in JS/HTML (e.g. `${F}comp-01.webp`) get a
+// ?v=<hash> of the matching file(s) in dist/assets, so a replaced image is
+// fetched fresh instead of served from a stale cache. Matched by file name;
+// when several folders share a name (cover.webp) the hash covers them all.
+const media = files.filter((f) => f.includes(`${DIST}/assets/`) && /\.(webp|jpe?g|png|gif|mp4|svg)$/.test(f));
+const byName = new Map();
+for (const f of media) {
+  const name = f.split("/").pop();
+  byName.set(name, [...(byName.get(name) ?? []), f]);
+}
+const mediaHash = new Map();
+for (const [name, paths] of byName) {
+  const h = createHash("sha256");
+  for (const p of paths.sort()) h.update(readFileSync(p));
+  mediaHash.set(name, h.digest("hex").slice(0, 8));
+}
+const mediaRef = /([\w.-]+\.(?:webp|jpe?g|png|gif|mp4|svg))(?=[`"'])/g;
+let stamped = 0;
+for (const f of files.filter((f) => /\.(js|html)$/.test(f))) {
+  const s = readFileSync(f, "utf8");
+  const out = s.replace(mediaRef, (m, name) => {
+    const h = mediaHash.get(name);
+    if (!h) return m;
+    stamped++;
+    return `${name}?v=${h}`;
+  });
+  if (out !== s) writeFileSync(f, out);
+}
+
+console.log(`stamped CSS/JS references with ?v=${v}, ${stamped} media references`);

@@ -10,7 +10,7 @@ function renderAsset(asset: Asset): HTMLElement {
       node.height = asset.height;
     }
   };
-  if (/\.mp4$/i.test(asset.src)) {
+  if (/\.mp4(\?|$)/i.test(asset.src)) {
     // Short clips play like a GIF: silent, looping, inline on phones.
     const video = el("video");
     video.src = asset.src;
