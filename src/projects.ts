@@ -44,7 +44,9 @@ export interface Project {
   /** One-off layout: show these pieces stacked edge to edge with no gaps,
    *  exactly as designed (e.g. a Behance layout), instead of the standard
    *  header / hero / sections. */
-  composition?: Asset[];
+  /** One-off layout: pieces stacked edge to edge; an array is a row of pieces
+   *  side by side, scaled to one shared height (Behance grid row). */
+  composition?: (Asset | Asset[])[];
   /** Private project: listed on the landing page, but its page asks for a
    *  passkey. Its real content lives only in encrypted form (public/locked/). */
   locked?: boolean;
@@ -231,8 +233,8 @@ const fluidity: Project = {
     { src: `${F}comp-05.webp`, width: 2400, height: 564, alt: "A figure draped in black satin" },
     { src: `${F}comp-06.webp`, width: 2400, height: 1231, alt: "A figure in black satin, and hands reaching from white fabric" },
     { src: `${F}comp-07.webp`, width: 2400, height: 369, alt: "The fluid" },
-    { src: `${F}water.mp4`, poster: `${F}water-poster.webp`, width: 646, height: 646, alt: "Animation: hands reaching out from white fabric, alternating with a red “fluid” title card" },
-    { src: `${F}comp-09.webp`, width: 1293, height: 1109, alt: "Dynamics. The art of existence with no distinctive form, in a fluid form, that keeps the object from yielding to exterior pressures, has the capacity to change perceptions. It's like what you put in a distinctive rigid form, usually abides to its shape, as if what you put in, is not the exact thing you get out before conforming to the pressures that constitute its shape, therefore its functionality, emotion and purpose. But when you put the object in an ever so fluid form, without exposing it to the pressure of change, it comes out in any form it desires." },
+    [{ src: `${F}water.mp4`, poster: `${F}water-poster.webp`, width: 646, height: 646, alt: "Animation: hands reaching out from white fabric, alternating with a red “fluid” title card" },
+     { src: `${F}comp-09.webp`, width: 1293, height: 1109, alt: "Dynamics. The art of existence with no distinctive form, in a fluid form, that keeps the object from yielding to exterior pressures, has the capacity to change perceptions. It's like what you put in a distinctive rigid form, usually abides to its shape, as if what you put in, is not the exact thing you get out before conforming to the pressures that constitute its shape, therefore its functionality, emotion and purpose. But when you put the object in an ever so fluid form, without exposing it to the pressure of change, it comes out in any form it desires." }],
     { src: `${F}comp-10.webp`, width: 2400, height: 435, alt: "It comes out exactly as it is. Beautiful. Raw. Real." },
     { src: `${F}comp-11.webp`, width: 2400, height: 1271, alt: "Three portraits: a figure draped in white, a hand reaching from white fabric, hands raised over a red-draped head" },
     { src: `${F}comp-12.webp`, width: 2400, height: 1268, alt: "Three portraits: a red-hooded figure, bare feet tangled in black fabric, a figure in black satin" },
@@ -240,8 +242,8 @@ const fluidity: Project = {
     { src: `${F}comp-14.webp`, width: 2400, height: 799, alt: "Beautiful. Raw. Real. — over the veiled figure" },
     { src: `${F}comp-15.webp`, width: 2400, height: 567, alt: "" },
     { src: `${F}comp-16.webp`, width: 2400, height: 419, alt: "" },
-    { src: `${F}comp-17.webp`, width: 765, height: 1548, alt: "Beautiful. Raw. Real." },
-    { src: `${F}dynamics.mp4`, poster: `${F}dynamics-poster.webp`, width: 952, height: 902, alt: "Animation: black satin billowing against a teal sky, two hands reaching up" },
+    [{ src: `${F}comp-17.webp`, width: 765, height: 1548, alt: "Beautiful. Raw. Real." },
+     { src: `${F}dynamics.mp4`, poster: `${F}dynamics-poster.webp`, width: 952, height: 902, alt: "Animation: black satin billowing against a teal sky, two hands reaching up" }],
     { src: `${F}comp-19.webp`, width: 2400, height: 247, alt: "" },
     { src: `${F}comp-20.webp`, width: 2400, height: 1265, alt: "A pointed foot wrapped in black fabric, and folds of red fabric" },
     { src: `${F}comp-21.webp`, width: 2400, height: 1267, alt: "Hands against a red-draped face, and a hand holding white fabric" },

@@ -84,14 +84,26 @@ function renderHeader(project: Project): HTMLElement {
 function renderComposition(project: Project): DocumentFragment {
   const frag = document.createDocumentFragment();
   const [opening, ...rest] = project.composition!;
+  // A row: pieces side by side at one shared height (widths in proportion
+  // to their aspect ratios), like a Behance grid row.
+  const renderPiece = (piece: Asset | Asset[]): HTMLElement => {
+    if (!Array.isArray(piece)) return renderAsset(piece);
+    const row = el("div", "composition__row");
+    for (const asset of piece) {
+      const node = renderAsset(asset);
+      if (asset.width && asset.height) node.style.flexGrow = String(asset.width / asset.height);
+      row.append(node);
+    }
+    return row;
+  };
   // The opening piece sits on the page background…
   const lead = el("div", "composition composition--lead");
-  lead.append(renderAsset(opening));
+  lead.append(renderPiece(opening));
   // …and everything under it is on black, edge to edge, whatever the theme.
   const band = el("div", "composition-band");
   band.dataset.alwaysDark = ""; // the cursor circle uses its dark-mode colour here
   const comp = el("div", "composition");
-  comp.append(...rest.map(renderAsset));
+  comp.append(...rest.map(renderPiece));
   band.append(comp);
   frag.append(renderHeader(project), lead, band, renderNext(project));
   return frag;

@@ -591,6 +591,10 @@ a { color: inherit; }
   margin: 0 auto;
 }
 .composition .asset { margin: 0; }
+.composition__row { display: flex; }
+.composition__row > .asset { flex: 1 1 0; min-width: 0; }
+.composition__row > .asset img,
+.composition__row > .asset video { height: 100%; object-fit: cover; }
 .composition .asset img,
 .composition .asset video {
   display: block;
