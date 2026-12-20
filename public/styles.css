@@ -571,6 +571,13 @@ a { color: inherit; }
   .project__section-text { padding-right: 0; }
 }
 
+/* Full-width media between sections: one asset, or a row of assets side by
+   side at one shared height (widths set from their aspect ratios). */
+.project__media { margin-top: var(--space-section); }
+.project__media .asset img { display: block; width: 100%; height: auto; }
+.media-row { display: flex; gap: 1rem; align-items: flex-start; }
+.media-row > .asset { flex: 1 1 0; min-width: 0; }
+
 /* Further images: full width, stacked, same spacing as the margins. */
 .project__gallery {
   display: grid;
@@ -581,6 +588,7 @@ a { color: inherit; }
 .asset { margin: 0; }
 .asset img {
   width: 100%;
+  height: auto; /* keep the shape when width/height attributes are set */
   background: var(--line);
 }
 .asset figcaption {

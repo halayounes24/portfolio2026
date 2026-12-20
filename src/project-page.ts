@@ -84,6 +84,18 @@ function renderHeader(project: Project): HTMLElement {
 
 /** One-off layout: the usual header strip, then the pieces stacked edge to
  *  edge, exactly as designed. */
+/** Assets side by side at one shared height: each one's width is in
+ *  proportion to its aspect ratio (needs width/height on every asset). */
+function renderRow(assets: Asset[], className: string): HTMLElement {
+  const row = el("div", className);
+  for (const asset of assets) {
+    const node = renderAsset(asset);
+    if (asset.width && asset.height) node.style.flexGrow = String(asset.width / asset.height);
+    row.append(node);
+  }
+  return row;
+}
+
 // Credits: label on the left, list in the right half under the tabs.
 function renderCredits(project: Project): HTMLElement | null {
   if (!project.credits?.length) return null;
@@ -105,13 +117,8 @@ function renderComposition(project: Project): DocumentFragment {
   // to their aspect ratios), like a Behance grid row.
   const renderPiece = (piece: Asset | Asset[]): HTMLElement => {
     if (!Array.isArray(piece)) return renderAsset(piece);
-    const row = el("div", "composition__row");
+    const row = renderRow(piece, "composition__row");
     if (piece.every((asset) => asset.spaced)) row.classList.add("composition__row--spaced");
-    for (const asset of piece) {
-      const node = renderAsset(asset);
-      if (asset.width && asset.height) node.style.flexGrow = String(asset.width / asset.height);
-      row.append(node);
-    }
     return row;
   };
   // The opening piece sits on the page background…
@@ -153,10 +160,18 @@ function renderProject(project: Project): DocumentFragment {
 
   // Sections: text in the left half, image/video in the right half.
   for (const section of project.sections ?? []) {
+    // No text: the media alone, full width (one asset or a row of them).
+    if (!section.heading && !section.body) {
+      const media = el("div", "project__media");
+      if (section.row?.length) media.append(renderRow(section.row, "media-row"));
+      else if (section.asset) media.append(renderAsset(section.asset));
+      frag.append(media);
+      continue;
+    }
     const block = el("section", "project__section");
     const text = el("div", "project__section-text");
     if (section.heading) text.append(el("h2", "project__label", section.heading));
-    text.append(...paragraphs(section.body, "project__text"));
+    if (section.body) text.append(...paragraphs(section.body, "project__text"));
     block.append(text);
     if (section.asset) {
       const media = el("div", "project__section-media");

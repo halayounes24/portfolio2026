@@ -14,11 +14,15 @@ export interface Asset {
 }
 
 /** A block of text (left half) with an image or video beside it (right half). */
+/** A block below the hero. With text: heading/body in the left half and
+ *  `asset` in the right half. Without text: `asset` full width, or `row`
+ *  (several assets side by side at one shared height). */
 export interface Section {
   heading?: string;
   /** Separate paragraphs with a blank line. */
-  body: string;
+  body?: string;
   asset?: Asset;
+  row?: Asset[];
 }
 
 export interface Project {
@@ -137,18 +141,20 @@ const dxb: Project = {
 };
 
 // Tabliyè — hero and gallery images in assets/projects/tabliye/.
+const T = "assets/projects/tabliye/";
 const tabliye: Project = {
   ...placeholderProject(5, "Product", "2017"),
   slug: "tabliye",
   title: "Tabliyè",
   tagline: "A new take on Arabic traditional furniture.",
   roles: ["Industrial Design", "Furniture Design"],
-  description: [
+  description:
     "Tabliyè is a re-invention of the old traditional Middle Eastern Tabliyeh, a simple, low, round wooden table. It is both a coffee table and a dining table. This work explores the preservation of the cultural values of this tool and keeping social habits alive, while improving the functionality to match the current setup and timeframe. The product experience is designed to be as simple and hassle-free as possible.",
-    "The concept of Tabliyè was born in Italy. The influence and origin are Arab; the setup is Western. Arabic culture, food and art are all a whirl of an emotional and rich experience, especially when they inspire everyday useful objects.",
-  ].join("\n\n"),
-  cover: "assets/projects/tabliye/cover.webp",
+  cover: `${T}cover.webp`,
   coverAlt: "Walnut nesting tables with white tile inlays in a sunlit room",
+  hoverImage: `${T}cover-thumb.webp`, // small copy of the cover
+  // Built from the Behance project, piece by piece in the same order; the
+  // text that was set inside the images is written out as sections.
   sections: [
     {
       heading: "What is it, and why renovate?",
@@ -158,23 +164,68 @@ const tabliye: Project = {
         "Preserving the cultural values of this tool and keeping social habits alive, while improving the functionality to match the current setup and time, is crucial. The challenge was to do this without turning the Tabliyeh into a nostalgic piece, and without losing it to generic modern furniture.",
       ].join("\n\n"),
       asset: {
-        src: "assets/projects/tabliye/old.mp4",
-        poster: "assets/projects/tabliye/old-poster.webp",
+        src: `${T}old.mp4`,
+        poster: `${T}old-poster.webp`,
         alt: "Black-and-white footage of a family sharing a meal around a traditional round Tabliyeh",
       },
     },
+    { asset: { src: `${T}room.webp`, width: 1920, height: 1285, alt: "The tables in an empty white room under three arched windows" } },
+    {
+      heading: "A new take on Arabic traditional furniture",
+      body: "Tabliyè works as both a coffee table and a dining table. Its three surfaces rotate and sit at different levels, so the table can spread out for a shared meal or tuck in to save space. Like the original, it is meant to be simple and hassle-free to live with.",
+    },
+    {
+      row: [
+        { src: `${T}serve-01.mp4`, poster: `${T}serve-01-poster.webp`, width: 630, height: 630, alt: "Animation: a dish of manakish set down on the patterned tabletop" },
+        { src: `${T}serve-02.mp4`, poster: `${T}serve-02-poster.webp`, width: 630, height: 630, alt: "Animation: the tables seen from different angles, styled with food" },
+        { src: `${T}serve-03.mp4`, poster: `${T}serve-03-poster.webp`, width: 630, height: 630, alt: "Animation: close-ups of the walnut tops and their white inlay pattern" },
+      ],
+    },
+    { asset: { src: `${T}sharing-top.webp`, width: 1920, height: 1285, alt: "Top-down view of the tables set with food, hands holding a bowl of lemons and mint" } },
+    {
+      heading: "Made for sharing",
+      body: "Middle Eastern meals are built around many small dishes, shared by everyone at the table. Tabliyè is designed for that: holes in the tabletops hold the serving bowls in place, so the table stays steady while plates are passed around.",
+    },
+    {
+      row: [
+        { src: `${T}spread-01.webp`, width: 712, height: 1068, alt: "Small dishes of mezze laid out in a beam of light on a dark floor" },
+        { src: `${T}spread-02.webp`, width: 1166, height: 777, alt: "Close-up of a plate of hummus dusted with spices, among other dishes" },
+      ],
+    },
+    {
+      heading: "Pattern: beauty meets function",
+      body: [
+        "Almost all Islamic Middle Eastern patterns are built from two shapes, the square and the circle. Where the two intersect, the full pattern appears.",
+        "On Tabliyè, the holes are the focal points. Their centres act as attractor points, and a parametric pattern responds to them, growing denser around each hole. The shapes are then slightly randomised, so the pattern is easier on the eye.",
+      ].join("\n\n"),
+      asset: { src: `${T}pattern-diagram.webp`, width: 1400, height: 1859, alt: "Line diagram of the two tabletops: the pattern gathers densely around the holes" },
+    },
+    { asset: { src: `${T}pattern-close.mp4`, poster: `${T}pattern-close-poster.webp`, width: 1400, height: 788, alt: "Animation: close-up of the two tabletops, circles on one and a cross pattern on the other" } },
+    {
+      heading: "Process, production and assembly",
+      body: "From sketches to reality. The form was worked out on paper first, then the walnut was cut, shaped, sanded and assembled in the workshop.",
+      asset: { src: `${T}sketches.webp`, width: 2400, height: 1255, alt: "Hand sketches of the tabletops and legs, from first ideas to the final three-top table" },
+    },
+    { asset: { src: `${T}workshop-01.webp`, width: 2400, height: 1407, alt: "A hand sanding the curved walnut edge of a table leg" } },
+    {
+      row: [
+        { src: `${T}workshop-02.webp`, width: 2400, height: 1446, alt: "Sanding a round tabletop in the workshop" },
+        { src: `${T}workshop-03.webp`, width: 2400, height: 1853, alt: "A walnut leg clamped and drying in the workshop" },
+      ],
+    },
+    { asset: { src: `${T}assembly.mp4`, poster: `${T}assembly-poster.webp`, width: 1528, height: 1000, alt: "Animation: the table assembles itself, piece by piece, in an empty room" } },
+    { asset: { src: `${T}styled.webp`, width: 1920, height: 1282, alt: "Me setting the table with dishes, kneeling beside Tabliyè in the white room" } },
+    {
+      heading: "I wear my culture on my sleeve",
+      body: "The concept of Tabliyè was born in Italy. The influence and origin are Arab; the setup is Western. Arabic culture, food and art are all a whirl of an emotional and rich experience, especially when they inspire everyday useful objects.",
+    },
   ],
-  hoverImage: "assets/projects/tabliye/cover-thumb.webp", // small copy of the cover
-  gallery: [
-    {
-      src: "assets/projects/tabliye/01.webp",
-      alt: "Top-down view of the tables set with food, hands holding a bowl of lemons and mint",
-    },
-    { src: "assets/projects/tabliye/02.gif", alt: "Animated close-ups of the patterned walnut tabletops" },
-    {
-      src: "assets/projects/tabliye/03.gif",
-      alt: "Animated views of the finished tables styled with food in a bright room",
-    },
+  credits: [
+    { role: "Photography", name: "Jude Al-Safadi" },
+    { role: "Video Footage", name: "MEA Productions" },
+    { role: "Art Direction & Food Styling", name: "Hala Younes" },
+    { role: "Video Editing", name: "Laith Qaryouti" },
+    { role: "Special Thanks", name: "Omar Hadid" },
   ],
 };
 

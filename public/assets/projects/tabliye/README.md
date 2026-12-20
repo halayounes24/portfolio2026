@@ -1,10 +1,13 @@
 # tabliye
 
-Assets for **Tabliyè** (slug `tabliye` in `src/projects.ts`).
+Assets for **Tabliyè** (slug `tabliye` in `src/projects.ts`), taken from the
+Behance project at full resolution. Text that was set inside the Behance
+images is written out as sections in `src/projects.ts` instead.
 
-- `cover.webp` — hero image (top of the project page)
-- `01.webp`, `02.gif`, `03.gif` — further images shown below the hero, in order
-- `cover-thumb.webp` — small copy of the cover that follows the cursor on the landing page
-- `old.mp4` (+ `old-poster.webp`) — clip beside the "What is it, and why renovate?" text (converted from a 22 MB GIF)
+- `cover.webp`: hero image; `cover-thumb.webp`: small copy for the landing-page hover
+- `old.mp4` (+ poster): beside "What is it, and why renovate?"
+- `room.webp`, `serve-01..03.mp4`, `sharing-top.webp`, `spread-01/02.webp`
+- `pattern-diagram.webp`, `pattern-close.mp4`
+- `sketches.webp`, `workshop-01..03.webp`, `assembly.mp4`, `styled.webp`
 
-See `public/assets/README.md` for naming and size guidelines.
+Animations were converted from Behance GIFs to MP4 (each with a `-poster.webp`).
