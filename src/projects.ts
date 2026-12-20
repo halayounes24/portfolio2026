@@ -8,6 +8,9 @@ export interface Asset {
   /** In a composition: set apart by a small gap (e.g. photos added after the
    *  Behance layout) instead of sitting edge to edge. */
   spaced?: boolean;
+  /** Video only: a film with sound and play controls, instead of a silent
+   *  autoplaying loop. */
+  controls?: boolean;
   /** Natural size in pixels (optional): reserves space before it loads. */
   width?: number;
   height?: number;
@@ -215,6 +218,11 @@ const tabliye: Project = {
     },
     { asset: { src: `${T}assembly.mp4`, poster: `${T}assembly-poster.webp`, width: 1528, height: 1000, alt: "Animation: the table assembles itself, piece by piece, in an empty room" } },
     { asset: { src: `${T}styled.webp`, width: 1920, height: 1282, alt: "Me setting the table with dishes, kneeling beside Tabliyè in the white room" } },
+    {
+      heading: "Amman Design Week 2017",
+      body: "Tabliyè was shown at Amman Design Week in 2017. This short film follows the tables in the exhibition, from the first light on the walnut to the pattern up close.",
+      asset: { src: `${T}film.mp4`, poster: `${T}film-poster.webp`, width: 1920, height: 1080, controls: true, alt: "Film: Tabliyè at Amman Design Week 2017" },
+    },
     {
       heading: "I wear my culture on my sleeve",
       body: "The concept of Tabliyè was born in Italy. The influence and origin are Arab; the setup is Western. Arabic culture, food and art are all a whirl of an emotional and rich experience, especially when they inspire everyday useful objects.",

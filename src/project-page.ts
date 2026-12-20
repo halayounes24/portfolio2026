@@ -15,9 +15,14 @@ function renderAsset(asset: Asset): HTMLElement {
     const video = el("video");
     video.src = asset.src;
     if (asset.poster) video.poster = asset.poster;
-    video.muted = true;
-    video.loop = true;
-    video.autoplay = true;
+    if (asset.controls) {
+      // A film with sound: the visitor presses play.
+      video.controls = true;
+    } else {
+      video.muted = true;
+      video.loop = true;
+      video.autoplay = true;
+    }
     video.playsInline = true;
     video.preload = "metadata";
     video.setAttribute("aria-label", asset.alt);
