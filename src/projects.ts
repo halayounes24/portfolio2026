@@ -49,6 +49,8 @@ export interface BoardText {
   justify: boolean;
   /** Letter spacing in em. */
   ls: number;
+  /** Outline in the text colour, in em (thickens the letters slightly). */
+  stroke?: number;
 }
 export interface BoardBox {
   box: true;

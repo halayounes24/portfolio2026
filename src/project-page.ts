@@ -143,6 +143,7 @@ function renderBoard(board: Board): HTMLElement {
       fontSize: `${item.size}cqw`, fontWeight: String(item.weight), color: item.color,
       letterSpacing: item.ls ? `${item.ls}em` : "",
     });
+    if (item.stroke) line.style.setProperty("-webkit-text-stroke", `${item.stroke}em ${item.color}`);
     node.append(line);
   }
   return node;
