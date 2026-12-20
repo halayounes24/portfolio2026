@@ -60,6 +60,17 @@
   --cursor: #2200ef; /* appears green-yellow on the light background */
 }
 
+/* A project page with its own white background (set from src/projects.ts,
+   e.g. Tabliyè): pure white with the light theme's colours, in any theme. */
+html[data-page="white"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #6b6760;
+  --line: #e3dfd6;
+  --cursor: #2200ef;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root { --dur: 0ms; }
   html { scroll-behavior: auto !important; }
@@ -619,6 +630,28 @@ a { color: inherit; }
 }
 .composition .asset { margin: 0; }
 .composition__row { display: flex; }
+/* "plain" compositions sit on the page itself, starting a section below the header. */
+.composition--plain { margin-top: var(--space-section); }
+.composition .asset--scaled { margin: 0 auto; }
+
+/* Design boards rebuilt as live text (Tabliyè): the text is placed and sized
+   in % of the board, so it scales exactly with it. */
+.board {
+  position: relative;
+  container-type: inline-size;
+  font-family: "Titillium Web", var(--font, sans-serif);
+  text-transform: none;
+  overflow: hidden;
+}
+.board__graphic { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.board__line {
+  position: absolute;
+  line-height: 1;
+  white-space: pre; /* keeps the boards' exact spacing */
+  font-style: normal;
+}
+.board__line--justify { white-space: nowrap; text-align: justify; text-align-last: justify; }
+.board__box { position: absolute; }
 /* Pieces added after the Behance layout (exhibition photos): small gaps. */
 .composition > .asset--spaced,
 .composition__row--spaced { margin-top: clamp(8px, 1vw, 16px); }

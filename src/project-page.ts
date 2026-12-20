@@ -1,5 +1,5 @@
 import { coverTransitionName, el } from "./dom.js";
-import { findProject, projects, projectUrl, type Asset, type Project } from "./projects.js";
+import { findProject, projects, projectUrl, type Asset, type Board, type Piece, type Project } from "./projects.js";
 import { rememberedPasskey, unlock, WrongPasskey } from "./lock.js";
 
 function renderAsset(asset: Asset): HTMLElement {
@@ -115,27 +115,77 @@ function renderCredits(project: Project): HTMLElement | null {
   return credits;
 }
 
+/** A design board rebuilt as live text, at the board's own proportions. */
+function renderBoard(board: Board): HTMLElement {
+  const node = el("div", "board");
+  node.style.aspectRatio = `${board.width} / ${board.height}`;
+  if (board.graphic) {
+    const img = el("img", "board__graphic");
+    img.src = board.graphic;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    node.append(img);
+  }
+  for (const item of board.items) {
+    if ("box" in item) {
+      const box = el("span", "board__box");
+      Object.assign(box.style, {
+        left: `${item.left}%`, top: `${item.top}%`, width: `${item.width}%`, height: `${item.height}%`, background: item.color,
+      });
+      box.setAttribute("aria-hidden", "true");
+      node.append(box);
+      continue;
+    }
+    const line = el("span", item.justify ? "board__line board__line--justify" : "board__line", item.text);
+    Object.assign(line.style, {
+      left: `${item.left}%`, top: `${item.top}%`, width: `${item.width}%`,
+      fontSize: `${item.size}cqw`, fontWeight: String(item.weight), color: item.color,
+      letterSpacing: item.ls ? `${item.ls}em` : "",
+    });
+    node.append(line);
+  }
+  return node;
+}
+
 function renderComposition(project: Project): DocumentFragment {
   const frag = document.createDocumentFragment();
-  const [opening, ...rest] = project.composition!;
+  const pieces = project.composition!;
   // A row: pieces side by side at one shared height (widths in proportion
   // to their aspect ratios), like a Behance grid row.
-  const renderPiece = (piece: Asset | Asset[]): HTMLElement => {
-    if (!Array.isArray(piece)) return renderAsset(piece);
-    const row = renderRow(piece, "composition__row");
-    if (piece.every((asset) => asset.spaced)) row.classList.add("composition__row--spaced");
-    return row;
+  const renderPiece = (piece: Piece): HTMLElement => {
+    if (Array.isArray(piece)) {
+      const row = renderRow(piece, "composition__row");
+      if (piece.every((asset) => asset.spaced)) row.classList.add("composition__row--spaced");
+      return row;
+    }
+    if ("items" in piece) return renderBoard(piece);
+    const node = renderAsset(piece);
+    if (piece.scale) {
+      node.classList.add("asset--scaled");
+      node.style.width = `${piece.scale * 100}%`;
+    }
+    return node;
   };
-  // The opening piece sits on the page background…
-  const lead = el("div", "composition composition--lead");
-  lead.append(renderPiece(opening));
-  // …and everything under it is on black, edge to edge, whatever the theme.
-  const band = el("div", "composition-band");
-  band.dataset.alwaysDark = ""; // the cursor circle uses its dark-mode colour here
-  const comp = el("div", "composition");
-  comp.append(...rest.map(renderPiece));
-  band.append(comp);
-  frag.append(renderHeader(project), lead, band);
+  frag.append(renderHeader(project));
+  if (project.compositionStyle === "plain") {
+    // Every piece on the page background, edge to edge, no gaps.
+    const comp = el("div", "composition composition--plain");
+    comp.append(...pieces.map(renderPiece));
+    frag.append(comp);
+  } else {
+    const [opening, ...rest] = pieces;
+    // The opening piece sits on the page background…
+    const lead = el("div", "composition composition--lead");
+    lead.append(renderPiece(opening));
+    // …and everything under it is on black, edge to edge, whatever the theme.
+    const band = el("div", "composition-band");
+    band.dataset.alwaysDark = ""; // the cursor circle uses its dark-mode colour here
+    const comp = el("div", "composition");
+    comp.append(...rest.map(renderPiece));
+    band.append(comp);
+    frag.append(lead, band);
+  }
   const credits = renderCredits(project);
   if (credits) frag.append(credits);
   frag.append(renderNext(project));
@@ -284,4 +334,6 @@ if (root) {
     !project ? renderNotFound() : project.locked ? renderLocked(project, root) : renderProject(project),
   );
   document.title = `${project ? project.title : "Not found"} | Hala Younes`;
+  // Some projects use their own page background (e.g. pure white).
+  if (project?.page) document.documentElement.dataset.page = project.page;
 }

@@ -1,3 +1,5 @@
+import { tabliyeBoards } from "./tabliye-boards.js";
+
 export interface Asset {
   /** Image (.webp/.jpg/.png/.gif) or video (.mp4 — plays silently on a loop). */
   src: string;
@@ -11,6 +13,9 @@ export interface Asset {
   /** Video only: a film with sound and play controls, instead of a silent
    *  autoplaying loop. */
   controls?: boolean;
+  /** In a composition: shown narrower than the column, centred (fraction of
+   *  the column width, e.g. 0.46). Default: full width. */
+  scale?: number;
   /** Natural size in pixels (optional): reserves space before it loads. */
   width?: number;
   height?: number;
@@ -27,6 +32,41 @@ export interface Section {
   asset?: Asset;
   row?: Asset[];
 }
+
+/** A design board rebuilt as live text: lines of text (and small shapes)
+ *  placed exactly where they were in the original image, over an optional
+ *  graphic layer holding the board's pictures. Positions are percentages. */
+export interface BoardText {
+  text: string;
+  weight: number;
+  color: string;
+  /** Font size in % of the board's width. */
+  size: number;
+  left: number;
+  top: number;
+  width: number;
+  /** Stretch the word spacing so the line fills its width exactly. */
+  justify: boolean;
+  /** Letter spacing in em. */
+  ls: number;
+}
+export interface BoardBox {
+  box: true;
+  color: string;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+export interface Board {
+  width: number;
+  height: number;
+  items: (BoardText | BoardBox)[];
+  /** The board's pictures with the text removed (same frame as the board). */
+  graphic?: string;
+  alt?: string;
+}
+export type Piece = Asset | Asset[] | Board;
 
 export interface Project {
   /** Used in the URL: project.html?p=<slug> */
@@ -56,7 +96,13 @@ export interface Project {
    *  header / hero / sections. */
   /** One-off layout: pieces stacked edge to edge; an array is a row of pieces
    *  side by side, scaled to one shared height (Behance grid row). */
-  composition?: (Asset | Asset[])[];
+  composition?: Piece[];
+  /** Composition style: "band" (default) puts everything after the opening
+   *  piece on an always-black band; "plain" stacks all pieces on the page. */
+  compositionStyle?: "band" | "plain";
+  /** Page background for this project only, whatever the colour theme
+   *  ("white" = #ffffff with the light theme's text colours). */
+  page?: "white";
   /** Private project: listed on the landing page, but its page asks for a
    *  passkey. Its real content lives only in encrypted form (public/locked/). */
   locked?: boolean;
@@ -156,86 +202,37 @@ const tabliye: Project = {
   cover: `${T}cover.webp`,
   coverAlt: "Walnut nesting tables with white tile inlays in a sunlit room",
   hoverImage: `${T}cover-thumb.webp`, // small copy of the cover
-  // Built from the Behance project, piece by piece in the same order; the
-  // text that was set inside the images is written out as sections.
-  sections: [
-    {
-      heading: "What is it, and why renovate?",
-      body: [
-        "The Tabliyeh comes from a time of traditional floor seating with no chairs. Back then, houses were very small and space was limited. At mealtime, the Tabliyeh would be placed in the living area for sharing a meal and lounging around it. It would then be removed so the space could be used for other activities.",
-        "Most Middle Eastern families think of sharing a meal together as having a purely sentimental value with social aspects. A lot of them still prefer to share a meal in the living area, even though that space has nowadays changed into a modern setup.",
-        "Preserving the cultural values of this tool and keeping social habits alive, while improving the functionality to match the current setup and time, is crucial. The challenge was to do this without turning the Tabliyeh into a nostalgic piece, and without losing it to generic modern furniture.",
-      ].join("\n\n"),
-      asset: {
-        src: `${T}old.mp4`,
-        poster: `${T}old-poster.webp`,
-        alt: "Black-and-white footage of a family sharing a meal around a traditional round Tabliyeh",
-      },
-    },
-    { asset: { src: `${T}room.webp`, width: 1920, height: 1285, alt: "The tables in an empty white room under three arched windows" } },
-    {
-      heading: "A new take on Arabic traditional furniture",
-      body: "Tabliyè works as both a coffee table and a dining table. Its three surfaces rotate and sit at different levels, so the table can spread out for a shared meal or tuck in to save space. Like the original, it is meant to be simple and hassle-free to live with.",
-    },
-    {
-      row: [
-        { src: `${T}serve-01.mp4`, poster: `${T}serve-01-poster.webp`, width: 630, height: 630, alt: "Animation: a dish of manakish set down on the patterned tabletop" },
-        { src: `${T}serve-02.mp4`, poster: `${T}serve-02-poster.webp`, width: 630, height: 630, alt: "Animation: the tables seen from different angles, styled with food" },
-        { src: `${T}serve-03.mp4`, poster: `${T}serve-03-poster.webp`, width: 630, height: 630, alt: "Animation: close-ups of the walnut tops and their white inlay pattern" },
-      ],
-    },
-    { asset: { src: `${T}sharing-top.webp`, width: 1920, height: 1285, alt: "Top-down view of the tables set with food, hands holding a bowl of lemons and mint" } },
-    {
-      heading: "Made for sharing",
-      body: "Middle Eastern meals are built around many small dishes, shared by everyone at the table. Tabliyè is designed for that: holes in the tabletops hold the serving bowls in place, so the table stays steady while plates are passed around.",
-    },
-    {
-      row: [
-        { src: `${T}spread-01.webp`, width: 712, height: 1068, alt: "Small dishes of mezze laid out in a beam of light on a dark floor" },
-        { src: `${T}spread-02.webp`, width: 1166, height: 777, alt: "Close-up of a plate of hummus dusted with spices, among other dishes" },
-      ],
-    },
-    {
-      heading: "Pattern: beauty meets function",
-      body: [
-        "Almost all Islamic Middle Eastern patterns are built from two shapes, the square and the circle. Where the two intersect, the full pattern appears.",
-        "On Tabliyè, the holes are the focal points. Their centres act as attractor points, and a parametric pattern responds to them, growing denser around each hole. The shapes are then slightly randomised, so the pattern is easier on the eye.",
-      ].join("\n\n"),
-      asset: { src: `${T}pattern-diagram.webp`, width: 1400, height: 1859, alt: "Line diagram of the two tabletops: the pattern gathers densely around the holes" },
-    },
-    { asset: { src: `${T}pattern-close.mp4`, poster: `${T}pattern-close-poster.webp`, width: 1400, height: 788, alt: "Animation: close-up of the two tabletops, circles on one and a cross pattern on the other" } },
-    {
-      heading: "Process, production and assembly",
-      body: "From sketches to reality. The form was worked out on paper first, then the walnut was cut, shaped, sanded and assembled in the workshop.",
-      asset: { src: `${T}sketches.webp`, width: 2400, height: 1255, alt: "Hand sketches of the tabletops and legs, from first ideas to the final three-top table" },
-    },
-    { asset: { src: `${T}workshop-01.webp`, width: 2400, height: 1407, alt: "A hand sanding the curved walnut edge of a table leg" } },
-    {
-      row: [
-        { src: `${T}workshop-02.webp`, width: 2400, height: 1446, alt: "Sanding a round tabletop in the workshop" },
-        { src: `${T}workshop-03.webp`, width: 2400, height: 1853, alt: "A walnut leg clamped and drying in the workshop" },
-      ],
-    },
-    { asset: { src: `${T}assembly.mp4`, poster: `${T}assembly-poster.webp`, width: 1528, height: 1000, alt: "Animation: the table assembles itself, piece by piece, in an empty room" } },
-    { asset: { src: `${T}styled.webp`, width: 1920, height: 1282, alt: "Me setting the table with dishes, kneeling beside Tabliyè in the white room" } },
-    {
-      heading: "Amman Design Week 2017",
-      body: "Tabliyè was shown at Amman Design Week in 2017. This short film follows the tables in the exhibition, from the first light on the walnut to the pattern up close.",
-      asset: { src: `${T}film.mp4`, poster: `${T}film-poster.webp`, width: 1920, height: 1080, controls: true, alt: "Film: Tabliyè at Amman Design Week 2017" },
-    },
-    {
-      heading: "I wear my culture on my sleeve",
-      body: "The concept of Tabliyè was born in Italy. The influence and origin are Arab; the setup is Western. Arabic culture, food and art are all a whirl of an emotional and rich experience, especially when they inspire everyday useful objects.",
-    },
-  ],
-  credits: [
-    { role: "Photography", name: "Jude Al-Safadi" },
-    { role: "Video Footage", name: "MEA Productions" },
-    { role: "Art Direction & Food Styling", name: "Hala Younes" },
-    { role: "Video Editing", name: "Laith Qaryouti" },
-    { role: "Special Thanks", name: "Omar Hadid" },
+  // The Behance project as is: every piece in order, full width, no gaps, on
+  // a pure white page. Boards whose text was part of the image are rebuilt
+  // with live text in the same place (src/tabliye-boards.ts).
+  page: "white",
+  compositionStyle: "plain",
+  composition: [
+    { src: `${T}cover.webp`, width: 1920, height: 888, alt: "Walnut nesting tables with white tile inlays in a sunlit room" },
+    { ...tabliyeBoards["01"], alt: "What is it? And why renovate." },
+    { src: `${T}old-board.mp4`, poster: `${T}old-board-poster.webp`, width: 1068, height: 882, alt: "Black-and-white footage of a family sharing a meal around a traditional round Tabliyeh" },
+    { ...tabliyeBoards["03"], graphic: `${T}board-03.webp` },
+    { src: `${T}room.webp`, width: 1920, height: 1285, alt: "The tables in an empty white room under three arched windows" },
+    { ...tabliyeBoards["05"] },
+    { src: `${T}serve-01.mp4`, poster: `${T}serve-01-poster.webp`, width: 630, height: 630, alt: "Animation: a dish of manakish set down on the patterned tabletop" },
+    { src: `${T}serve-02.mp4`, poster: `${T}serve-02-poster.webp`, width: 630, height: 630, alt: "Animation: the tables seen from different angles, styled with food" },
+    { src: `${T}serve-03.mp4`, poster: `${T}serve-03-poster.webp`, width: 630, height: 630, alt: "Animation: close-ups of the walnut tops and their white inlay pattern" },
+    { ...tabliyeBoards["09"] },
+    { src: `${T}sharing-top.webp`, width: 1920, height: 1285, alt: "Top-down view of the tables set with food, hands holding a bowl of lemons and mint" },
+    { ...tabliyeBoards["11"] },
+    { src: `${T}spread.webp`, width: 1920, height: 1068, alt: "Mezze laid out in a beam of light, and a close-up of hummus dusted with spices" },
+    { ...tabliyeBoards["13"], graphic: `${T}board-13.webp` },
+    { src: `${T}pattern-close.mp4`, poster: `${T}pattern-close-poster.webp`, width: 1400, height: 788, alt: "Animation: close-up of the two tabletops, circles on one and a cross pattern on the other" },
+    { ...tabliyeBoards["15"], graphic: `${T}board-15.webp` },
+    { src: `${T}assembly.mp4`, poster: `${T}assembly-poster.webp`, width: 1920, height: 1000, alt: "Animation: the table assembles itself, piece by piece, in an empty room" },
+    { src: `${T}styled.webp`, width: 1920, height: 1600, alt: "Me setting the table with dishes, kneeling beside Tabliyè in the white room" },
+    { ...tabliyeBoards["18"] },
+    // The Vimeo film, at the size Behance embeds it (640 px of the 1394 px column).
+    { src: `${T}film.mp4`, poster: `${T}film-poster.webp`, width: 1920, height: 1080, controls: true, scale: 640 / 1394, alt: "Film: Tabliyè at Amman Design Week 2017" },
+    { ...tabliyeBoards["19"], graphic: `${T}board-19.webp` },
   ],
 };
+
 
 // GITEX — locked: content is encrypted in public/locked/gitex.json
 // (plain source in the git-ignored private/gitex/, see scripts/lock.mjs).
