@@ -15,6 +15,7 @@ const W = 2000;
 const H = 1392;
 
 // Rectangles in photo pixels: [x0, y0, x1, y1].
+const WINDOW = [840, 277, 1627, 918]; // the Illustrator window, floating over the photo
 const CANVAS = [898, 363, 1608, 918];
 const PANEL = [1250, 437, 1486, 672]; // with its drop shadow
 const BAR = [1120, 866, 1486, 913];
@@ -109,9 +110,15 @@ export function buildDxbOpening(alt: string, transitionName?: string): HTMLEleme
   root.setAttribute("role", "img");
   root.setAttribute("aria-label", alt);
 
-  const base = image("base.webp", "dxbo__base", alt);
-  if (transitionName) base.style.viewTransitionName = transitionName;
-  root.append(base);
+  // Depth: the photo sits behind; the Illustrator window floats in front of
+  // it with a shadow, and the two drift apart slightly (parallax).
+  const bg = el("div", "dxbo__bg");
+  const photo = image("photo.webp", "dxbo__base", alt);
+  if (transitionName) photo.style.viewTransitionName = transitionName;
+  bg.append(photo);
+  const win = el("div", "dxbo__win");
+  win.append(place(image("window.webp", "dxbo__window"), WINDOW));
+  root.append(bg, win);
 
   // The canvas (what Illustrator zooms), clipped to the document window.
   const canvas = place(el("div", "dxbo__canvas"), CANVAS);
@@ -161,7 +168,7 @@ export function buildDxbOpening(alt: string, transitionName?: string): HTMLEleme
   const ring = el("span", "dxbo__ring"); // click effect
   const ibeam = el("span", "dxbo__cursor dxbo__cursor--ibeam");
   ibeam.innerHTML = IBEAM;
-  root.append(canvas, panel, bar, label, toolSelect, toolType, eyeImages, eyeGradient, ring, cursor, ibeam);
+  win.append(canvas, panel, bar, label, toolSelect, toolType, eyeImages, eyeGradient, ring, cursor, ibeam);
 
   // ---- one frame of the timeline ----
   const toCanvas = (x: number, y: number) => [((x - CANVAS[0]) / (CANVAS[2] - CANVAS[0])) * 100, ((y - CANVAS[1]) / (CANVAS[3] - CANVAS[1])) * 100];
@@ -257,8 +264,27 @@ export function buildDxbOpening(alt: string, transitionName?: string): HTMLEleme
   let start = performance.now();
   let raf = 0;
   let visible = false;
+  // Parallax: follows the pointer (eased), plus a slow float of its own.
+  const target = { x: 0, y: 0 };
+  const cur = { x: 0, y: 0 };
+  root.addEventListener("pointermove", (e) => {
+    const r = root.getBoundingClientRect();
+    target.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+    target.y = ((e.clientY - r.top) / r.height) * 2 - 1;
+  });
+  root.addEventListener("pointerleave", () => { target.x = target.y = 0; });
+  const depth = (secs: number) => {
+    cur.x += (target.x - cur.x) * 0.06;
+    cur.y += (target.y - cur.y) * 0.06;
+    const fx = Math.sin(secs * 0.5) * 0.35;
+    const fy = Math.cos(secs * 0.4) * 0.25;
+    bg.style.transform = `scale(1.03) translate(${-(cur.x * 0.45 + fx * 0.35)}%, ${-(cur.y * 0.4 + fy * 0.3)}%)`;
+    win.style.transform = `translate(${cur.x * 0.45 + fx * 0.3}%, ${cur.y * 0.35 + fy * 0.3}%) scale(1.025)`;
+  };
   const tick = (now: number) => {
-    frame(((now - start) / 1000) % LOOP);
+    const secs = (now - start) / 1000;
+    frame(secs % LOOP);
+    depth(secs);
     raf = requestAnimationFrame(tick);
   };
   frame(0);
