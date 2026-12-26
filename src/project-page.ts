@@ -1,5 +1,6 @@
 import { coverTransitionName, el } from "./dom.js";
 import { findProject, projects, projectUrl, type Asset, type Board, type Piece, type Project } from "./projects.js";
+import { buildDxbOpening } from "./dxb-opening.js";
 import { rememberedPasskey, unlock, WrongPasskey } from "./lock.js";
 
 function renderAsset(asset: Asset): HTMLElement {
@@ -201,6 +202,10 @@ function renderProject(project: Project): DocumentFragment {
 
   // Hero image (the project's cover), shown at its natural shape.
   const hero = el("figure", "project__hero");
+  if (project.opening === "dxb-illustrator") {
+    hero.append(buildDxbOpening(project.coverAlt, coverTransitionName(project.slug)));
+    frag.append(header, hero);
+  } else {
   const heroImg = el("img");
   heroImg.src = project.cover;
   heroImg.alt = project.coverAlt;
@@ -213,6 +218,7 @@ function renderProject(project: Project): DocumentFragment {
   hero.append(heroImg);
 
   frag.append(header, hero);
+  }
 
   // Sections: text in the left half, image/video in the right half.
   for (const section of project.sections ?? []) {

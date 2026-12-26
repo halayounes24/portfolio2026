@@ -102,6 +102,8 @@ export interface Project {
   /** Composition style: "band" (default) puts everything after the opening
    *  piece on an always-black band; "plain" stacks all pieces on the page. */
   compositionStyle?: "band" | "plain";
+  /** A custom animated opening instead of the plain hero image. */
+  opening?: "dxb-illustrator";
   /** Page background for this project only, whatever the colour theme
    *  ("white" = #ffffff with the light theme's text colours). */
   page?: "white";
@@ -189,6 +191,9 @@ const dxb: Project = {
   coverAlt:
     "Visit Dubai 'See it for yourself' campaign wrapped along the bridge outside Dubai Airport's Departures, with photo tiles of the city",
   hoverImage: "assets/projects/dxb/cover-thumb.webp",
+  // The opening: the photo with the artwork open in Illustrator, animated
+  // (src/dxb-opening.ts).
+  opening: "dxb-illustrator",
 };
 
 // Tabliyè — hero and gallery images in assets/projects/tabliye/.

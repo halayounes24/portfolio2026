@@ -1,0 +1,15 @@
+# DXB opening layers
+
+Used by `src/dxb-opening.ts` (the animated opening of the DXB project page).
+All positions are in the photo's pixel grid (2000 x 1392).
+
+- `base.webp`: the photo with the Illustrator window, logo and tagline lifted out
+- `canvas.webp`: the document canvas (what zooms), without the floating panels
+- `art.webp`: the visible part of the Metro Bridge artboard at full resolution
+  (gradient background + photo tiles, from the artwork files)
+- `logo.png`: the DXB logo (white, transparent)
+- `panel.png`, `bar.png`: the Layers panel and the floating toolbar, with shadows
+- `tool-select-off.png`, `tool-type-on.png`: toolbar states for the Type tool step
+
+The tagline is live text in DIN Pro Light / Bold, subset to its own letters
+(`assets/fonts/dinpro/`).

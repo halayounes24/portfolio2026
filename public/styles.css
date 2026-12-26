@@ -940,3 +940,80 @@ a { color: inherit; }
   font-size: var(--fs-label);
   font-weight: 500;
 }
+
+/* ---------- DXB opening (src/dxb-opening.ts) ----------
+   The photo with the artwork open in Illustrator, animated. Every layer is
+   placed in % of the photo, so the scene scales as one picture. */
+.dxbo {
+  position: relative;
+  aspect-ratio: 2000 / 1392;
+  overflow: hidden;
+  container-type: inline-size;
+  user-select: none;
+}
+.dxbo img { display: block; max-width: none; background: none; }
+.dxbo__base, .dxbo__fill { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dxbo__canvas { overflow: hidden; }
+.dxbo__zoom { position: absolute; inset: 0; will-change: transform; }
+.dxbo__logo { will-change: transform; }
+.dxbo__tag { overflow: visible; }
+/* The tagline, typed live in DIN Pro (subset to its own letters). */
+@font-face { font-family: "DIN Pro Tagline"; font-weight: 300; font-display: block; src: url("assets/fonts/dinpro/dinpro-light-tagline.woff2") format("woff2"); }
+@font-face { font-family: "DIN Pro Tagline"; font-weight: 700; font-display: block; src: url("assets/fonts/dinpro/dinpro-bold-tagline.woff2") format("woff2"); }
+.dxbo__type {
+  position: absolute;
+  font-family: "DIN Pro Tagline", "Arial Narrow", sans-serif;
+  line-height: 1;
+  white-space: pre;
+  color: rgb(213 229 244);
+  text-transform: none;
+}
+.dxbo__caret {
+  display: inline-block;
+  width: max(1px, 0.07em);
+  height: 1em;
+  margin-left: 0.04em;
+  vertical-align: -0.12em;
+  background: #fff;
+}
+.dxbo__select {
+  position: absolute;
+  border: max(1px, 0.05cqw) solid #4fd2ff;
+  pointer-events: none;
+}
+.dxbo__h {
+  position: absolute;
+  width: 0.28cqw;
+  height: 0.28cqw;
+  min-width: 4px;
+  min-height: 4px;
+  background: #fff;
+  border: max(1px, 0.05cqw) solid #4fd2ff;
+  transform: translate(-50%, -50%);
+}
+.dxbo__h--nw { left: 0; top: 0; } .dxbo__h--n { left: 50%; top: 0; } .dxbo__h--ne { left: 100%; top: 0; }
+.dxbo__h--e { left: 100%; top: 50%; } .dxbo__h--se { left: 100%; top: 100%; } .dxbo__h--s { left: 50%; top: 100%; }
+.dxbo__h--sw { left: 0; top: 100%; } .dxbo__h--w { left: 0; top: 50%; }
+.dxbo__h--c { left: 50%; top: 50%; width: 0.16cqw; height: 0.16cqw; min-width: 3px; min-height: 3px; border-radius: 50%; background: #4fd2ff; border: 0; }
+.dxbo__zoomlabel {
+  background: rgb(82 82 82);
+  color: rgb(222 222 222);
+  font: 600 0.62cqw/2.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  text-align: right;
+  padding-right: 0.1cqw;
+}
+.dxbo__cursor {
+  position: absolute;
+  width: 1cqw;
+  height: 1.5cqw;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: transform 0.08s;
+  z-index: 2;
+}
+.dxbo__cursor svg { display: block; width: 100%; height: 100%; }
+.dxbo__cursor--ibeam { width: 1cqw; height: 1.5cqw; margin: -0.75cqw 0 0 -0.5cqw; }
+.dxbo__select, .dxbo__caret, .dxbo__tool, .dxbo__cursor { transition-property: opacity, transform; }
