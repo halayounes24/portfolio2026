@@ -268,7 +268,9 @@ a { color: inherit; }
 /* ---------- Intro ----------
    Deliberately short so the projects start on the first screen. */
 .intro {
-  padding: var(--space-top) var(--gutter) var(--space-section);
+  /* Extra room above the intro (about twice the usual), to leave space for
+     animating "art director" later. */
+  padding: clamp(5rem, 20vh, 12rem) var(--gutter) var(--space-section);
 }
 
 .intro__lead {
