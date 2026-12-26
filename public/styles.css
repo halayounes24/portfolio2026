@@ -957,10 +957,13 @@ a { color: inherit; }
 .dxbo__window {
   border-radius: 0.5cqw 0.5cqw 0.25cqw 0.25cqw;
   box-shadow:
-    0 0 0 max(1px, 0.04cqw) rgb(0 0 0 / 0.35),
-    0 0.35cqw 0.9cqw rgb(0 0 0 / 0.35),
-    0 2.2cqw 4.8cqw rgb(0 0 0 / 0.55);
+    inset 0 max(1px, 0.05cqw) 0 rgb(255 255 255 / 0.28), /* light catching the top edge */
+    0 0 0 max(1px, 0.04cqw) rgb(0 0 0 / 0.4),
+    0 0.5cqw 1.2cqw rgb(0 0 0 / 0.4),
+    0 3cqw 6.5cqw rgb(0 0 0 / 0.6);
 }
+/* The photo sits back: a touch darker, so the window comes forward. */
+.dxbo__bg .dxbo__base { filter: brightness(0.93); }
 .dxbo__win, .dxbo__bg { transform-origin: 61.6% 42.9%; } /* the window's centre */
 .dxbo__canvas { overflow: hidden; }
 .dxbo__zoom { position: absolute; inset: 0; will-change: transform; }

@@ -278,8 +278,8 @@ export function buildDxbOpening(alt: string, transitionName?: string): HTMLEleme
     cur.y += (target.y - cur.y) * 0.06;
     const fx = Math.sin(secs * 0.5) * 0.35;
     const fy = Math.cos(secs * 0.4) * 0.25;
-    bg.style.transform = `scale(1.03) translate(${-(cur.x * 0.45 + fx * 0.35)}%, ${-(cur.y * 0.4 + fy * 0.3)}%)`;
-    win.style.transform = `translate(${cur.x * 0.45 + fx * 0.3}%, ${cur.y * 0.35 + fy * 0.3}%) scale(1.025)`;
+    bg.style.transform = `scale(1.05) translate(${-(cur.x * 0.75 + fx * 0.4)}%, ${-(cur.y * 0.6 + fy * 0.35)}%)`;
+    win.style.transform = `translate(${cur.x * 0.7 + fx * 0.4}%, ${cur.y * 0.55 + fy * 0.35}%) scale(1.045)`;
   };
   const tick = (now: number) => {
     const secs = (now - start) / 1000;
