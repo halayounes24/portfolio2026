@@ -107,15 +107,11 @@ img { display: block; max-width: 100%; }
   color: #2b00ff;
 }
 
-/* Landing intro: first line highlighted in the selection colours, in both themes. */
+/* Landing intro: first line in bold, in the normal text colour. */
 .intro__highlight {
   font-weight: 700;
-  background: #d4ff00;
-  color: #2b00ff;
-  padding: 0 0.08em;
-  margin: 0 -0.08em; /* the box reaches past the text without shifting it */
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  background: none;
+  color: inherit;
 }
 
 /* Form controls don't inherit the page font by default. */
@@ -1065,52 +1061,3 @@ a { color: inherit; }
   max-width: none;
 }
 .project__hero--bleed .dxbo { width: 100%; }
-
-/* ---------- "art director" style test (src/intro-anim.ts) ---------- */
-.ad { display: inline-block; position: relative; white-space: nowrap; vertical-align: bottom; }
-.ad__box { display: block; width: 100%; position: relative; white-space: pre; }
-
-/* 1. Blur: out of focus, coming into focus. */
-.ad--blur { animation: ad-blur 1s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes ad-blur {
-  from { filter: blur(14px); opacity: 0; letter-spacing: 0.12em; }
-  to { filter: blur(0); opacity: 1; letter-spacing: 0; }
-}
-
-/* 2. Line art: the outline draws itself. */
-.ad--line { color: transparent; }
-.ad__svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
-.ad__svg text {
-  font: inherit;
-  fill: transparent;
-  stroke: #2b00ff;
-  stroke-width: max(1px, 0.022em);
-  stroke-dasharray: 60 0;
-  stroke-dashoffset: 0;
-  animation: ad-draw 1.6s ease-out both;
-}
-@keyframes ad-draw {
-  from { stroke-dasharray: 0 60; }
-  to { stroke-dasharray: 60 0; }
-}
-
-/* 3. Sketchy: two loose pencil passes, boiling. */
-.ad--sketch .ad__pass { color: transparent; -webkit-text-stroke: max(1px, 0.025em) #2b00ff; }
-.ad--sketch .ad__pass--b { position: absolute; left: 0.03em; top: 0.02em; opacity: 0.7; }
-.ad--sketch { animation: ad-sketch-in 0.5s steps(4) both; }
-@keyframes ad-sketch-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-
-/* 4. Balloon: fat, rounded, glossy letters that inflate one by one. */
-.ad--balloon { filter: url(#ad-balloon); }
-.ad__l { display: inline-block; white-space: pre; animation: ad-inflate 0.7s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 45ms); }
-@keyframes ad-inflate {
-  from { transform: scale(0.2); opacity: 0; }
-  60% { transform: scale(1.12); opacity: 1; }
-  to { transform: scale(1); }
-}
-
-/* 5. Typewriter: monospace, typed letter by letter. */
-.ad--type { font-family: "Courier New", ui-monospace, monospace; font-weight: 700; font-size: 0.8em; letter-spacing: -0.03em; line-height: 1.375; } /* scaled to fit the same space */
-.ad__t { white-space: pre; }
-.ad__caret { display: inline-block; width: 0.08em; height: 0.9em; margin-left: 0.04em; vertical-align: -0.08em; background: #2b00ff; animation: ad-blink 0.8s steps(2) infinite; }
-@keyframes ad-blink { 50% { opacity: 0; } }
