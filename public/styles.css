@@ -282,11 +282,25 @@ a { color: inherit; }
   letter-spacing: -0.015em;
 }
 
-.intro__sub {
-  margin: 1.25rem 0 0;
-  max-width: 52ch;
+/* What I do: one strip under the intro, spread across the page. On phones
+   the items sit in two columns, without the dots. */
+.intro__disciplines {
+  list-style: none;
+  margin: clamp(1.75rem, 4vw, 3rem) 0 0;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem 1rem;
+  font-size: var(--fs-label);
+  text-transform: uppercase;
   color: var(--muted);
-  font-size: var(--fs-body);
+}
+.intro__dot { display: none; }
+@media (min-width: 900px) {
+  .intro__disciplines { display: flex; justify-content: space-between; align-items: center; }
+  .intro__dot { display: block; }
 }
 
 /* ---------- Work / project list ---------- */
