@@ -203,6 +203,7 @@ function renderProject(project: Project): DocumentFragment {
   // Hero image (the project's cover), shown at its natural shape.
   const hero = el("figure", "project__hero");
   if (project.opening === "dxb-illustrator") {
+    hero.classList.add("project__hero--bleed");
     hero.append(buildDxbOpening(project.coverAlt, coverTransitionName(project.slug)));
     frag.append(header, hero);
   } else {

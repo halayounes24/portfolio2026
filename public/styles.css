@@ -955,6 +955,10 @@ a { color: inherit; }
 .dxbo__base, .dxbo__fill { position: absolute; inset: 0; width: 100%; height: 100%; }
 .dxbo__canvas { overflow: hidden; }
 .dxbo__zoom { position: absolute; inset: 0; will-change: transform; }
+.dxbo__paper { background: #fff; }
+.dxbo__layer { display: block; }
+.dxbo__eyeoff { background: rgb(84 84 84); }
+.dxbo__textsel { position: absolute; left: 4%; top: 0; width: 94%; height: 100%; background: rgb(79 140 255 / 0.55); }
 .dxbo__logo { will-change: transform; }
 .dxbo__tag { overflow: visible; }
 /* The tagline, typed live in DIN Pro (subset to its own letters). */
@@ -1014,6 +1018,24 @@ a { color: inherit; }
   transition: transform 0.08s;
   z-index: 2;
 }
+.dxbo__ring {
+  position: absolute;
+  width: 2.2cqw;
+  height: 2.2cqw;
+  border-radius: 50%;
+  border: max(1.5px, 0.12cqw) solid #fff;
+  box-shadow: 0 0 0 max(1px, 0.06cqw) rgb(0 0 0 / 0.25), inset 0 0 0 max(1px, 0.06cqw) rgb(0 0 0 / 0.2);
+  pointer-events: none;
+  z-index: 2;
+}
 .dxbo__cursor svg { display: block; width: 100%; height: 100%; }
 .dxbo__cursor--ibeam { width: 1cqw; height: 1.5cqw; margin: -0.75cqw 0 0 -0.5cqw; }
 .dxbo__select, .dxbo__caret, .dxbo__tool, .dxbo__cursor { transition-property: opacity, transform; }
+
+/* The DXB opening runs full bleed: edge to edge of the window. */
+.project__hero--bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  max-width: none;
+}
+.project__hero--bleed .dxbo { width: 100%; }
